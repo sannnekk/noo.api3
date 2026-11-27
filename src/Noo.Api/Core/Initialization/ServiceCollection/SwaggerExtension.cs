@@ -1,6 +1,5 @@
 using System.Reflection;
-using AutoFilterer.Swagger;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Noo.Api.Core.Config.Env;
 using Noo.Api.Core.Documentation;
 using Noo.Api.Core.Initialization.Configuration;
@@ -29,9 +28,7 @@ public static class AppSwaggerExtension
             options.OperationFilter<ProducesOperationFilter>();
             options.SchemaFilter<UlidSchemaFilter>();
             options.OperationFilter<JsonPatchOperationFilter>();
-
-            // for AutoFilter support
-            options.UseAutoFiltererParameters();
+            options.OperationFilter<AutoFiltererOperationFilter>();
 
             var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
             var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);

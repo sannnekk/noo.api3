@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using FluentAssertions;
 using Noo.Api.Core.Response;
 using Noo.Api.Sessions.DTO;

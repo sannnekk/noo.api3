@@ -40,6 +40,7 @@ public class RealtimeBackplaneTests
     // backplane must not: a pod that quietly loses it keeps serving connections that no longer
     // receive anything published by the rest of the fleet.
     [Fact]
+    [Obsolete]
     public void SurfacesTheConnectionFailure_RatherThanFallingBack()
     {
         var factory = new Mock<IRedisConnectionFactory>();
@@ -77,6 +78,7 @@ public class RealtimeBackplaneTests
     }
 
     [Fact]
+    [Obsolete]
     public async Task HealthCheckIsUnhealthy_WhenTheBackplaneCannotBeReached()
     {
         var factory = new Mock<IRedisConnectionFactory>();

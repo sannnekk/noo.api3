@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.WebUtilities;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Noo.Api.Core.Exceptions;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
@@ -13,7 +13,7 @@ public class ProducesOperationFilter : IOperationFilter
             .GetCustomAttributes(typeof(ProducesAttribute), false)
             .Cast<ProducesAttribute>();
 
-        operation.Responses.Clear();
+        operation.Responses = new OpenApiResponses();
 
         foreach (var attr in attributes)
         {
@@ -21,25 +21,25 @@ public class ProducesOperationFilter : IOperationFilter
                 ? context.SchemaGenerator.GenerateSchema(attr.ResponseType, context.SchemaRepository)
                 : null;
 
-            AddResponse(operation, attr.Status, schema);
+            AddResponse(operation.Responses, attr.Status, schema);
 
             var errorSchema = context.SchemaGenerator.GenerateSchema(typeof(SerializedNooException), context.SchemaRepository);
 
             // Add error responses from exception types
             foreach (var statusCode in attr.ExceptionCodes)
             {
-                AddResponse(operation, statusCode, errorSchema);
+                AddResponse(operation.Responses, statusCode, errorSchema);
             }
         }
     }
 
-    private void AddResponse(OpenApiOperation operation, int statusCode, OpenApiSchema? schema)
+    private void AddResponse(OpenApiResponses responses, int statusCode, IOpenApiSchema? schema)
     {
         var statusCodeStr = statusCode.ToString();
         var response = new OpenApiResponse
         {
             Description = GetDescription(statusCode),
-            Content = new Dictionary<string, OpenApiMediaType>
+            Content = new Dictionary<string, IOpenApiMediaType>
             {
                 ["application/json"] = new OpenApiMediaType
                 {
@@ -48,10 +48,7 @@ public class ProducesOperationFilter : IOperationFilter
             }
         };
 
-        if (!operation.Responses.ContainsKey(statusCodeStr))
-        {
-            operation.Responses.Add(statusCodeStr, response);
-        }
+        responses.TryAdd(statusCodeStr, response);
     }
 
     private string GetDescription(int statusCode)

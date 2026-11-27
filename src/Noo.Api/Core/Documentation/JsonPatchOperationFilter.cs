@@ -1,4 +1,4 @@
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using SystemTextJsonPatch;
 
@@ -22,21 +22,21 @@ public class JsonPatchOperationFilter : IOperationFilter
         {
             operation.RequestBody = new OpenApiRequestBody
             {
-                Content = new Dictionary<string, OpenApiMediaType>
+                Content = new Dictionary<string, IOpenApiMediaType>
                 {
                     ["application/json-patch+json"] = new OpenApiMediaType
                     {
                         Schema = new OpenApiSchema
                         {
-                            Type = "array",
+                            Type = JsonSchemaType.Array,
                             Items = new OpenApiSchema
                             {
-                                Type = "object",
-                                Properties = new Dictionary<string, OpenApiSchema>
+                                Type = JsonSchemaType.Object,
+                                Properties = new Dictionary<string, IOpenApiSchema>
                                 {
-                                    ["op"] = new OpenApiSchema { Type = "string" },
-                                    ["path"] = new OpenApiSchema { Type = "string" },
-                                    ["value"] = new OpenApiSchema { Type = "object" }
+                                    ["op"] = new OpenApiSchema { Type = JsonSchemaType.String },
+                                    ["path"] = new OpenApiSchema { Type = JsonSchemaType.String },
+                                    ["value"] = new OpenApiSchema { Type = JsonSchemaType.Object }
                                 },
                                 Required = new HashSet<string> { "op", "path" }
                             }

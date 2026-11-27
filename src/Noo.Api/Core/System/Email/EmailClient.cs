@@ -1,3 +1,4 @@
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Options;
@@ -55,7 +56,7 @@ public class EmailClient : IEmailClient
             message.Subject = subject;
             message.Body = new TextPart("html") { Text = htmlBody };
 
-            await _client.SendAsync(message);
+            await _client.SendAsync(new SendRequest(message));
         }
         catch (Exception ex)
         {
