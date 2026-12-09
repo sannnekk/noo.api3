@@ -21,7 +21,10 @@ public class YandexAuthProvider : IExternalAuthProvider
 
     private readonly YandexAuthConfig _config;
 
-    public YandexAuthProvider(IHttpClientFactory httpClientFactory, IOptions<YandexAuthConfig> config)
+    public YandexAuthProvider(
+        IHttpClientFactory httpClientFactory,
+        IOptions<YandexAuthConfig> config
+    )
     {
         _httpClientFactory = httpClientFactory;
         _config = config.Value;
@@ -46,7 +49,7 @@ public class YandexAuthProvider : IExternalAuthProvider
         query["client_id"] = _config.ClientId;
         query["redirect_uri"] = challenge.RedirectUri;
         query["state"] = challenge.State;
-        // Yandex wants scopes comma-separated; VK wants them space-separated.
+        // Yandex wants scopes comma-separated
         query["scope"] = string.Join(',', _config.Scopes);
         query["code_challenge"] = codeChallenge;
         query["code_challenge_method"] = "S256";
@@ -97,13 +100,17 @@ public class YandexAuthProvider : IExternalAuthProvider
 
         using var document = JsonDocument.Parse(json);
 
-        return document.RootElement.TryGetProperty("access_token", out var token)
+        return
+            document.RootElement.TryGetProperty("access_token", out var token)
             && token.GetString() is { Length: > 0 } accessToken
             ? accessToken
             : throw new ExternalAuthProviderException("Яндекс не вернул токен доступа.");
     }
 
-    private async Task<ExternalUserProfile> FetchProfileAsync(string accessToken, CancellationToken ct)
+    private async Task<ExternalUserProfile> FetchProfileAsync(
+        string accessToken,
+        CancellationToken ct
+    )
     {
         var http = _httpClientFactory.CreateClient(ExternalAuthHttpClient.Name);
 
@@ -135,7 +142,7 @@ public class YandexAuthProvider : IExternalAuthProvider
         {
             SubjectId = subjectId,
             Email = ReadString(root, "default_email"),
-            // Yandex only ever returns mailboxes it owns and has verified.
+            // Yandex only ever returns mailboxes it owns and has verified
             EmailIsVerified = true,
             DisplayName = ReadString(root, "real_name") ?? ReadString(root, "display_name"),
             FirstName = ReadString(root, "first_name"),
@@ -147,22 +154,23 @@ public class YandexAuthProvider : IExternalAuthProvider
 
     private static string? ReadAvatarUrl(JsonElement root)
     {
-        if (root.TryGetProperty("is_avatar_empty", out var isEmpty)
-            && isEmpty.ValueKind == JsonValueKind.True)
+        if (
+            root.TryGetProperty("is_avatar_empty", out var isEmpty)
+            && isEmpty.ValueKind == JsonValueKind.True
+        )
         {
             return null;
         }
 
         var avatarId = ReadString(root, "default_avatar_id");
 
-        return string.IsNullOrEmpty(avatarId)
-            ? null
-            : string.Format(_avatarTemplate, avatarId);
+        return string.IsNullOrEmpty(avatarId) ? null : string.Format(_avatarTemplate, avatarId);
     }
 
     private static string? ReadString(JsonElement root, string property)
     {
-        return root.TryGetProperty(property, out var value)
+        return
+            root.TryGetProperty(property, out var value)
             && value.ValueKind == JsonValueKind.String
             && value.GetString() is { Length: > 0 } text
             ? text

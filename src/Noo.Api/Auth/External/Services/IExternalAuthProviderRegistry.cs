@@ -5,7 +5,7 @@ namespace Noo.Api.Auth.External.Services;
 
 public interface IExternalAuthProviderRegistry
 {
-    /// <summary>Throws UnknownExternalAuthProviderException when the provider is absent or disabled.</summary>
+    /// <exception>UnknownExternalAuthProviderException</exception>
     public IExternalAuthProvider Get(ExternalAuthProviderType type);
 
     public IEnumerable<IExternalAuthProvider> Enabled { get; }

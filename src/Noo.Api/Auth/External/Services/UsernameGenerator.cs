@@ -6,11 +6,6 @@ using Noo.Api.Users.Services;
 
 namespace Noo.Api.Auth.External.Services;
 
-/// <summary>
-/// The binding constraint is the frontend's own username validator: 3-20 characters of
-/// [a-zA-Z0-9_-]. A name outside it would be rejected the first time the user opened
-/// their profile form, so generated names stay well inside it.
-/// </summary>
 [RegisterScoped(typeof(IUsernameGenerator))]
 public class UsernameGenerator : IUsernameGenerator
 {
@@ -20,7 +15,9 @@ public class UsernameGenerator : IUsernameGenerator
 
     private const int _randomSuffixLength = 4;
 
-    /// <summary>Short enough that every candidate below still fits <see cref="_maxLength"/>.</summary>
+    /// <summary>
+    /// Short enough that every candidate below still fits <see cref="_maxLength"/>
+    /// </summary>
     private const int _seedMaxLength = _maxLength - _randomSuffixLength - 1;
 
     private const int _randomAttempts = 10;
@@ -70,10 +67,7 @@ public class UsernameGenerator : IUsernameGenerator
         }
     }
 
-    private static string BuildSeed(
-        ExternalUserProfile profile,
-        ExternalAuthProviderType provider
-    )
+    private static string BuildSeed(ExternalUserProfile profile, ExternalAuthProviderType provider)
     {
         string?[] sources =
         [
@@ -95,7 +89,9 @@ public class UsernameGenerator : IUsernameGenerator
         return separator > 0 ? email![..separator] : null;
     }
 
-    /// <summary>Slug.Generate transliterates Cyrillic and emits only [a-z0-9-].</summary>
+    /// <summary>
+    /// Slug.Generate transliterates Cyrillic and emits only [a-z0-9-]
+    /// </summary>
     private static string Normalize(string? source)
     {
         var slug = Slug.Generate(source ?? string.Empty);

@@ -15,11 +15,8 @@ using ProducesAttribute = Noo.Api.Core.Documentation.ProducesAttribute;
 namespace Noo.Api.Auth;
 
 /// <summary>
-/// Controller responsible for handling authentication and user account related actions.
+/// Controller responsible for handling authentication and user account related actions
 /// </summary>
-/// <remarks>
-/// Provides endpoints for user login, registration, password reset, and email change operations.
-/// </remarks>
 [ApiVersion(NooApiVersions.Current)]
 [ApiController]
 [Route("auth")]
@@ -39,7 +36,7 @@ public class AuthController : ApiController
     private bool CookieSecure => !_environment.IsDevelopment();
 
     /// <summary>
-    /// Logs in a user with the provided credentials.
+    /// Logs in a user with the provided credentials
     /// </summary>
     [HttpPost("login")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -68,8 +65,7 @@ public class AuthController : ApiController
 
     /// <summary>
     /// Exchanges the httpOnly refresh-token cookie for a new access token,
-    /// rotating the refresh token. Returns 401 if the refresh token is missing,
-    /// expired, or has already been used (in which case the session is revoked).
+    /// rotating the refresh token
     /// </summary>
     [HttpPost("refresh")]
     [MapToApiVersion(NooApiVersions.Current)]

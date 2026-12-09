@@ -6,5 +6,6 @@ namespace Noo.Api.Auth.Services;
 public interface ITokenRepository : IRepository<TokenModel>
 {
     public void DeleteTokens(Ulid id, TokenType passwordReset);
+
     public Task<TokenModel?> GetAsync(string tokenString);
 }

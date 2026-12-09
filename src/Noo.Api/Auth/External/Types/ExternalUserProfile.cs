@@ -6,12 +6,17 @@ namespace Noo.Api.Auth.External.Types;
 /// </summary>
 public sealed record ExternalUserProfile
 {
-    /// <summary>The provider's stable user id. Yandex <c>id</c>, VK <c>user_id</c>.</summary>
+    /// <summary>
+    /// The provider's stable user id:
+    /// Yandex <c>id</c>, VK <c>user_id</c>
+    /// </summary>
     public required string SubjectId { get; init; }
 
     public string? Email { get; init; }
 
-    /// <summary>Gates auto-linking an existing account by email.</summary>
+    /// <summary>
+    /// Gates auto-linking an existing account by email
+    /// </summary>
     public bool EmailIsVerified { get; init; }
 
     public string? DisplayName { get; init; }
@@ -22,6 +27,8 @@ public sealed record ExternalUserProfile
 
     public string? AvatarUrl { get; init; }
 
-    /// <summary>Provider-side login, when there is one. Seeds username generation.</summary>
+    /// <summary>
+    /// Provider-side login, when there is one
+    /// </summary>
     public string? ProviderLogin { get; init; }
 }

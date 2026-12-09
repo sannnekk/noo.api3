@@ -109,7 +109,10 @@ public class VkAuthProvider : IExternalAuthProvider
             ?? throw new ExternalAuthProviderException("VK ID не вернул токен доступа.");
     }
 
-    private async Task<ExternalUserProfile> FetchProfileAsync(string accessToken, CancellationToken ct)
+    private async Task<ExternalUserProfile> FetchProfileAsync(
+        string accessToken,
+        CancellationToken ct
+    )
     {
         var form = new Dictionary<string, string>
         {
@@ -152,16 +155,21 @@ public class VkAuthProvider : IExternalAuthProvider
         {
             SubjectId = subjectId,
             Email = ReadString(user, "email"),
-            // VK only exposes an address once the user has confirmed it.
+            // VK only exposes an address once the user has confirmed it
             EmailIsVerified = true,
-            DisplayName = string.Join(' ', new[] { firstName, lastName }.Where(part => part is not null)),
+            DisplayName = string.Join(
+                ' ',
+                new[] { firstName, lastName }.Where(part => part is not null)
+            ),
             FirstName = firstName,
             LastName = lastName,
             AvatarUrl = ReadString(user, "avatar"),
         };
     }
 
-    /// <summary>VK returns user_id as a JSON number in some responses and a string in others.</summary>
+    /// <summary>
+    /// VK returns user_id as a JSON number in some responses and a string in others
+    /// </summary>
     private static string? ReadString(JsonElement root, string property)
     {
         if (!root.TryGetProperty(property, out var value))

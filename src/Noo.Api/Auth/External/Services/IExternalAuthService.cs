@@ -10,7 +10,7 @@ public interface IExternalAuthService
 
     /// <summary>
     /// Opens an authorization attempt and returns the provider URL to redirect the browser to.
-    /// <paramref name="userId"/> is the linking user, or null for a login.
+    /// <paramref name="userId"/> is the linking user, or null for a login
     /// </summary>
     public Task<string> StartAsync(
         ExternalAuthProviderType provider,

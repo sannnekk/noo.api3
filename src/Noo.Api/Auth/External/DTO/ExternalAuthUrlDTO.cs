@@ -5,7 +5,9 @@ namespace Noo.Api.Auth.External.DTO;
 
 public record ExternalAuthUrlDTO
 {
-    /// <summary>The provider's authorization page. The browser is sent here as a full-page redirect.</summary>
+    /// <summary>
+    /// The provider's authorization page
+    /// </summary>
     [Required]
     [JsonPropertyName("url")]
     public string Url { get; init; } = string.Empty;

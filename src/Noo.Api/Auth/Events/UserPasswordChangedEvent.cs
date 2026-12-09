@@ -5,13 +5,11 @@ using Noo.Api.UserHistory.Types;
 namespace Noo.Api.Auth.Events;
 
 /// <summary>
-/// <c>ViaReset</c> is true when the password was set through the forgotten-password flow rather
-/// than changed by a signed-in user. That distinction is what makes the entry worth auditing.
+/// <c>ViaReset</c> is true when the password was set through the forgotten-password flow
 /// </summary>
 public sealed record UserPasswordChangedEvent(Ulid UserId, bool ViaReset) : IDomainEvent;
 
-public sealed class UserPasswordChangedUserHistoryHandler
-    : IEventHandler<UserPasswordChangedEvent>
+public sealed class UserPasswordChangedUserHistoryHandler : IEventHandler<UserPasswordChangedEvent>
 {
     private readonly IUserHistoryService _userHistoryService;
 

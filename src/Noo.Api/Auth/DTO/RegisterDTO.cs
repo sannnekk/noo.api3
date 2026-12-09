@@ -10,21 +10,21 @@ public record RegisterDTO
     [MinLength(1)]
     [MaxLength(200)]
     [JsonPropertyName("name")]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; init; } = string.Empty;
 
     [Required]
     [MinLength(3)]
     [MaxLength(100)]
     [JsonPropertyName("username")]
-    public string Username { get; set; } = string.Empty;
+    public string Username { get; init; } = string.Empty;
 
     [Required]
     [Password]
     [JsonPropertyName("password")]
-    public string Password { get; set; } = string.Empty;
+    public string Password { get; init; } = string.Empty;
 
     [Required]
     [EmailAddress]
     [JsonPropertyName("email")]
-    public string Email { get; set; } = string.Empty;
+    public string Email { get; init; } = string.Empty;
 }

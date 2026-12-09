@@ -18,8 +18,7 @@ namespace Noo.Api.Auth.External.Services;
 public class ExternalAuthService : IExternalAuthService
 {
     /// <summary>
-    /// Roles whose accounts may be claimed by a matching provider email. Privileged roles are
-    /// deliberately absent: a takeover there is worth far more than the saved click.
+    /// Roles whose accounts may be claimed by a matching provider email
     /// </summary>
     private static readonly UserRoles[] _autoLinkableRoles = [UserRoles.Student, UserRoles.Mentor];
 
@@ -144,8 +143,7 @@ public class ExternalAuthService : IExternalAuthService
 
         await ApplyAvatarAsync(user.Id, profile);
 
-        // No IsVerified check: a provider grant is verification. IssueSessionAsync still
-        // rejects blocked accounts.
+        // No IsVerified check, provider grant is a verification
         var session = await _authService.IssueSessionAsync(user);
 
         return new ExternalAuthOutcome(challenge.Intent, provider, challenge.ReturnUrl, session);
@@ -166,7 +164,7 @@ public class ExternalAuthService : IExternalAuthService
 
         var user = await _users.GetByIdAsync(userId) ?? throw new NotFoundException();
 
-        // Unlinking the only way in would lock the account out for good.
+        // Unlinking the only way in would lock the account
         if (user.PasswordHash is null && identities.Count <= 1)
         {
             throw new LastCredentialException();
@@ -213,8 +211,6 @@ public class ExternalAuthService : IExternalAuthService
                 && provider.EmailIsTrusted
                 && _autoLinkableRoles.Contains(existing.Role);
 
-            // Creating a second account would only fail on the unique email index, so say
-            // plainly what to do instead.
             if (!canAutoLink)
             {
                 throw new ExternalAuthEmailConflictException();
@@ -282,7 +278,6 @@ public class ExternalAuthService : IExternalAuthService
             avatar = new UserAvatarModel { UserId = userId };
             _avatars.Add(avatar);
         }
-        // An uploaded picture is the user's own choice and outranks the provider's.
         else if (avatar.AvatarType is not (UserAvatarType.None or UserAvatarType.External))
         {
             return;
@@ -304,10 +299,6 @@ public class ExternalAuthService : IExternalAuthService
         return values.FirstOrDefault(value => !string.IsNullOrWhiteSpace(value));
     }
 
-    /// <summary>
-    /// The only place a request can influence where a browser ends up, so an absolute URL
-    /// or a protocol-relative path is rejected outright rather than silently dropped.
-    /// </summary>
     private static string? SanitizeReturnUrl(string? returnUrl)
     {
         if (string.IsNullOrWhiteSpace(returnUrl))

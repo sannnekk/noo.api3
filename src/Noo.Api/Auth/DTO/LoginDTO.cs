@@ -9,11 +9,11 @@ public record LoginDTO
     [MinLength(1)]
     [MaxLength(200)]
     [JsonPropertyName("usernameOrEmail")]
-    public string UsernameOrEmail { get; set; } = string.Empty;
+    public string UsernameOrEmail { get; init; } = string.Empty;
 
     [Required]
     [MinLength(1)]
     [MaxLength(256)]
     [JsonPropertyName("password")]
-    public string Password { get; set; } = string.Empty;
+    public string Password { get; init; } = string.Empty;
 }

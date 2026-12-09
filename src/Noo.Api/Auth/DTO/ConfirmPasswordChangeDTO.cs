@@ -10,10 +10,10 @@ public record ConfirmPasswordChangeDTO
     [MinLength(1)]
     [MaxLength(200)]
     [JsonPropertyName("token")]
-    public string Token { get; set; } = string.Empty;
+    public string Token { get; init; } = string.Empty;
 
     [Required]
     [Password]
     [JsonPropertyName("newPassword")]
-    public string NewPassword { get; set; } = string.Empty;
+    public string NewPassword { get; init; } = string.Empty;
 }

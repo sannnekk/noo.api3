@@ -5,7 +5,7 @@ using Noo.Api.Auth.External.Types;
 namespace Noo.Api.Auth.External.DTO;
 
 /// <summary>
-/// A provider the current environment can actually sign users in with.
+/// A provider the current environment can sign users in with
 /// </summary>
 public record ExternalAuthProviderDTO
 {

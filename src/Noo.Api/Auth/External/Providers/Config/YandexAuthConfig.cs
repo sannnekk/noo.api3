@@ -2,10 +2,6 @@ using Noo.Api.Core.Config;
 
 namespace Noo.Api.Auth.External.Providers.Config;
 
-/// <summary>
-/// No [Required] anywhere: ValidateOnStart would crash every environment that has not
-/// configured the provider. An unconfigured provider is simply disabled instead.
-/// </summary>
 [ModuleConfig]
 public class YandexAuthConfig : IConfig
 {

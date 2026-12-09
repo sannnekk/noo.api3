@@ -5,8 +5,7 @@ using Noo.Api.UserHistory.Types;
 namespace Noo.Api.Auth.Events;
 
 /// <summary>
-/// Raised once the change is confirmed, not when it is requested — an unconfirmed request
-/// changes nothing about the account. <c>OldEmail</c> is null when the account had none.
+/// Raised once the change is confirmed
 /// </summary>
 public sealed record UserEmailChangedEvent(Ulid UserId, string? OldEmail, string NewEmail)
     : IDomainEvent;

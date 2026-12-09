@@ -11,7 +11,9 @@ public class VkAuthConfig : IConfig
 
     public string? ClientId { get; set; }
 
-    /// <summary>VK ID has no client secret — PKCE replaces it. Confidential apps send this instead.</summary>
+    /// <summary>
+    /// VK ID has no client secret, only PKCE
+    /// </summary>
     public string? ServiceToken { get; set; }
 
     public string[] Scopes { get; set; } = ["vkid.personal_info", "email"];

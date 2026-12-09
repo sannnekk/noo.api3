@@ -36,7 +36,7 @@ public class MediaDownloadRepository : Repository<MediaDownloadModel>, IMediaDow
         var total = await DownloadersQuery(materialId, mediaId).CountAsync(cancellationToken);
 
         var items = await DownloadersPageQuery(materialId, mediaId, page, perPage)
-            .ToListAsync(cancellationToken);
+            .ToListAsync(cancellationToken)
 
         return new SearchResult<MediaDownloaderCounts>(items, total);
     }
@@ -65,9 +65,9 @@ public class MediaDownloadRepository : Repository<MediaDownloadModel>, IMediaDow
             .GetDbSet<MediaDownloadModel>()
             .Where(d => d.CourseMaterialId == materialId);
 
-        if (mediaId is { } id)
+        if (mediaId.HasValue)
         {
-            query = query.Where(d => d.MediaId == id);
+            query = query.Where(d => d.MediaId == mediaId.Value);
         }
 
         return query

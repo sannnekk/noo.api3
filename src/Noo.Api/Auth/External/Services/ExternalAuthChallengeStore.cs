@@ -9,7 +9,9 @@ public class ExternalAuthChallengeStore : IExternalAuthChallengeStore
 {
     private const string _keyPrefix = "external-auth:state:";
 
-    /// <summary>Both providers expire the authorization code after ten minutes.</summary>
+    /// <summary>
+    /// All providers expire the authorization code after ten minutes
+    /// </summary>
     private static readonly TimeSpan _ttl = TimeSpan.FromMinutes(10);
 
     private readonly ICacheRepository _cache;

@@ -17,11 +17,11 @@ using ProducesAttribute = Noo.Api.Core.Documentation.ProducesAttribute;
 namespace Noo.Api.Auth.External;
 
 /// <summary>
-/// Signing in and linking accounts through external identity providers.
+/// Signing in and linking accounts through external identity providers
 /// </summary>
 /// <remarks>
-/// The browser is redirected to the provider full-page and comes back to a single
-/// registered redirect URI, so login and linking share one callback endpoint.
+/// The browser is redirected to the provider page and comes back to a
+/// registered redirect URI, login and linking share one callback endpoint
 /// </remarks>
 [ApiVersion(NooApiVersions.Current)]
 [ApiController]
@@ -46,12 +46,15 @@ public class ExternalAuthController : ApiController
     private bool CookieSecure => !_environment.IsDevelopment();
 
     /// <summary>
-    /// Lists the providers this environment can sign users in with.
+    /// Lists the providers this environment can sign users in with
     /// </summary>
     [HttpGet("providers")]
     [MapToApiVersion(NooApiVersions.Current)]
     [AllowAnonymous]
-    [Produces(typeof(ApiResponseDTO<IEnumerable<ExternalAuthProviderDTO>>), StatusCodes.Status200OK)]
+    [Produces(
+        typeof(ApiResponseDTO<IEnumerable<ExternalAuthProviderDTO>>),
+        StatusCodes.Status200OK
+    )]
     public IActionResult GetProviders()
     {
         var providers = _externalAuthService.GetProviders();
@@ -60,7 +63,7 @@ public class ExternalAuthController : ApiController
     }
 
     /// <summary>
-    /// Starts a login through the given provider and returns the URL to redirect the browser to.
+    /// Starts a login through the given provider and returns the URL to redirect the browser to
     /// </summary>
     [HttpPost("{provider}/start")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -87,11 +90,11 @@ public class ExternalAuthController : ApiController
     }
 
     /// <summary>
-    /// Starts linking the given provider to the account of the caller.
+    /// Starts linking the given provider to the account of the caller
     /// </summary>
     /// <remarks>
     /// A separate endpoint from the login start so the intent rides on the authorization
-    /// requirement instead of an optional bearer token.
+    /// requirement
     /// </remarks>
     [HttpPost("{provider}/link/start")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -118,11 +121,10 @@ public class ExternalAuthController : ApiController
     }
 
     /// <summary>
-    /// Redeems the callback the provider sent the browser back with.
+    /// Redeems the callback the provider sent the browser back with
     /// </summary>
     /// <remarks>
-    /// Anonymous because a login callback has no session yet; the intent comes from the
-    /// server-side challenge, never from the request.
+    /// Anonymous because a login callback has no session yet
     /// </remarks>
     [HttpPost("{provider}/callback")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -173,7 +175,7 @@ public class ExternalAuthController : ApiController
     }
 
     /// <summary>
-    /// Lists the providers linked to the account of the caller.
+    /// Lists the providers linked to the account of the caller
     /// </summary>
     [HttpGet("identities")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -193,7 +195,7 @@ public class ExternalAuthController : ApiController
     }
 
     /// <summary>
-    /// Unlinks a provider from the account of the caller.
+    /// Unlinks a provider from the account of the caller
     /// </summary>
     [HttpDelete("identities/{provider}")]
     [MapToApiVersion(NooApiVersions.Current)]

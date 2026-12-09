@@ -4,7 +4,7 @@ namespace Noo.Api.Auth.Services;
 
 /// <summary>
 /// Result of a login: the response body plus the raw refresh token that the
-/// controller writes into the httpOnly cookie.
+/// controller writes into the httpOnly cookie
 /// </summary>
 public record AuthTokensResult(
     LoginResponseDTO Response,
@@ -14,7 +14,7 @@ public record AuthTokensResult(
 
 /// <summary>
 /// Result of a refresh attempt. On failure, <see cref="Response"/> is null and the
-/// controller responds 401 and clears the cookie.
+/// controller responds 401 and clears the cookie
 /// </summary>
 public record RefreshResult(
     LoginResponseDTO? Response,

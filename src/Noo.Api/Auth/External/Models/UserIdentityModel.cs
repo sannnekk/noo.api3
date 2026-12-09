@@ -25,7 +25,9 @@ public class UserIdentityModel : BaseModel
     [Column("subject_id", TypeName = DbDataTypes.Varchar127)]
     public string SubjectId { get; set; } = null!;
 
-    /// <summary>As the provider reported it, for display only. The account's own email lives on the user.</summary>
+    /// <summary>
+    /// As the provider reported it, for display only
+    /// </summary>
     [MaxLength(255)]
     [Column("email", TypeName = DbDataTypes.Varchar255)]
     public string? Email { get; set; }

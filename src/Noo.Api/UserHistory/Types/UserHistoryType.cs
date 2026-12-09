@@ -2,7 +2,7 @@ namespace Noo.Api.UserHistory.Types;
 
 /// <summary>
 /// The kinds of event recorded in a user's activity log.
-/// Stored as a string rather than a MySQL ENUM, so adding a kind needs no schema migration
+/// Stored as a string so adding a kind needs no migration
 /// </summary>
 public enum UserHistoryType
 {

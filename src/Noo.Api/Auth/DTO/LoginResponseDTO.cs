@@ -8,15 +8,15 @@ public record LoginResponseDTO
 {
     [Required]
     [JsonPropertyName("accessToken")]
-    public string AccessToken { get; set; } = string.Empty;
+    public string AccessToken { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("expiresAt")]
-    public DateTime ExpiresAt { get; set; }
+    public DateTime ExpiresAt { get; init; }
 
     [Required]
     [JsonPropertyName("userId")]
-    public Ulid UserId { get; set; }
+    public Ulid UserId { get; init; }
 
     [Required]
     [JsonPropertyName("userRole")]

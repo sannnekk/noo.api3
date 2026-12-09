@@ -5,18 +5,17 @@ namespace Noo.Api.Auth.Services;
 public enum RefreshOutcomeStatus
 {
     /// <summary>
-    /// The token does not exist or has expired.
+    /// The token does not exist or has expired
     /// </summary>
     Invalid,
 
     /// <summary>
-    /// The token was already rotated away (replay of a stolen token).
-    /// The whole session should be revoked.
+    /// The token was already rotated away, session should be revoked
     /// </summary>
     Reused,
 
     /// <summary>
-    /// The token is valid and has been marked as used.
+    /// The token is valid and has been marked as used
     /// </summary>
     Valid,
 }

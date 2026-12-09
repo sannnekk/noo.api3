@@ -11,14 +11,6 @@ using IndexAttribute = Microsoft.EntityFrameworkCore.IndexAttribute;
 
 namespace Noo.Api.UserHistory.Models;
 
-/// <summary>
-/// Represents a single entry in a user's history
-/// </summary>
-/// <remarks>
-/// The indexes pair the user column with <c>Id</c> because ULIDs are time-ordered and
-/// <c>ApplyDefaultOrdering</c> sorts by <c>Id DESC</c>: one index then serves both the filter and
-/// the sort, keeping a user's page cost independent of how large the table has grown
-/// </remarks>
 [Model("user_history")]
 [Index(nameof(SubjectUserId), nameof(Id))]
 [Index(nameof(ActorUserId), nameof(Id))]

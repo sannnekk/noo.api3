@@ -10,7 +10,9 @@ public record LinkedIdentityDTO
     [JsonPropertyName("provider")]
     public ExternalAuthProviderType Provider { get; init; }
 
-    /// <summary>The email the provider reported, for telling two linked accounts apart.</summary>
+    /// <summary>
+    /// The email the provider reported
+    /// </summary>
     [JsonPropertyName("email")]
     public string? Email { get; init; }
 

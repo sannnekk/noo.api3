@@ -9,8 +9,12 @@ public interface ITokenService
     public TokenModel CreateToken(Ulid userId, TokenType type, string? payload = null);
 
     /// <summary>
-    /// Validates the token and returns the user ID if valid, otherwise null.
+    /// Validates the token
     /// </summary>
+    /// <returns>
+    /// (UserId?, TokenType?, TokenPayload?)
+    /// </returns>
     public Task<(Ulid?, TokenType?, string?)> ValidateTokenAsync(string token);
+
     public void DeleteTokens(Ulid id, TokenType tokenType);
 }

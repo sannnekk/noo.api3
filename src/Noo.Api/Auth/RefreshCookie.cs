@@ -1,7 +1,8 @@
 namespace Noo.Api.Auth;
 
 /// <summary>
-/// Helpers for the refresh-token cookie. The cookie is httpOnly, scoped to <c>/auth</c> and SameSite=Lax
+/// Helpers for the refresh-token cookie.
+/// The cookie is httpOnly, scoped to <c>/auth</c> and SameSite=Lax
 /// </summary>
 public static class RefreshCookie
 {

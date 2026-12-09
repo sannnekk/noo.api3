@@ -5,5 +5,5 @@ namespace Noo.Api.Auth.DTO;
 public record ConfirmEmailChangeDTO
 {
     [Required]
-    public string Token { get; init; } = null!;
+    public string Token { get; init; } = string.Empty;
 }
