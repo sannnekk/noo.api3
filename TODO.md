@@ -12,7 +12,7 @@
 - [x] MediaDownloads
 - [ ] NooTube
 - [ ] Notifications
-- [ ] Platform
+- [x] Platform
 - [ ] Polls
 - [ ] SavedTasks
 - [ ] Sessions

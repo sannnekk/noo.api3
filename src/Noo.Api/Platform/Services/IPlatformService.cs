@@ -12,8 +12,7 @@ public interface IPlatformService
     public SearchResult<ChangeLogDTO> GetChangelog();
 
     /// <summary>
-    /// The platform's links and contacts. Never null: with no row saved yet, the
-    /// defaults the frontend shipped with are returned without persisting them.
+    /// Never null: with no row saved, returns the default one
     /// </summary>
     public Task<PlatformSettingsModel> GetSettingsAsync();
 

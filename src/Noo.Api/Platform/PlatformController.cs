@@ -19,19 +19,21 @@ public class PlatformController : ApiController
 {
     private readonly IPlatformService _platformService;
 
-    public PlatformController(IPlatformService platformService, IMapper mapper) : base(mapper)
+    public PlatformController(IPlatformService platformService, IMapper mapper)
+        : base(mapper)
     {
         _platformService = platformService;
     }
 
     /// <summary>
-    /// Gets the current platform version.
+    /// Gets the current platform version
     /// </summary>
     [HttpGet("version")]
     [MapToApiVersion(NooApiVersions.Current)]
     [AllowAnonymous]
     [Produces(
-        typeof(ApiResponseDTO<string>), StatusCodes.Status200OK,
+        typeof(ApiResponseDTO<string>),
+        StatusCodes.Status200OK,
         StatusCodes.Status400BadRequest,
         StatusCodes.Status401Unauthorized,
         StatusCodes.Status403Forbidden
@@ -50,7 +52,8 @@ public class PlatformController : ApiController
     [MapToApiVersion(NooApiVersions.Current)]
     [Authorize(Policy = PlatformPolicies.CanViewChangelog)]
     [Produces(
-        typeof(ApiResponseDTO<IEnumerable<ChangeLogDTO>>), StatusCodes.Status200OK,
+        typeof(ApiResponseDTO<IEnumerable<ChangeLogDTO>>),
+        StatusCodes.Status200OK,
         StatusCodes.Status400BadRequest,
         StatusCodes.Status401Unauthorized,
         StatusCodes.Status403Forbidden
@@ -63,17 +66,14 @@ public class PlatformController : ApiController
     }
 
     /// <summary>
-    /// Gets the platform's links and contacts.
+    /// Gets the platform's links and contacts
     /// </summary>
-    /// <remarks>
-    /// Anonymous: the footer and the help section are shown to signed-out
-    /// visitors too, and both are built from these values.
-    /// </remarks>
     [HttpGet("settings")]
     [MapToApiVersion(NooApiVersions.Current)]
     [AllowAnonymous]
     [Produces(
-        typeof(ApiResponseDTO<PlatformSettingsDTO>), StatusCodes.Status200OK,
+        typeof(ApiResponseDTO<PlatformSettingsDTO>),
+        StatusCodes.Status200OK,
         StatusCodes.Status400BadRequest
     )]
     public async Task<IActionResult> GetSettingsAsync()
@@ -84,13 +84,14 @@ public class PlatformController : ApiController
     }
 
     /// <summary>
-    /// Updates the platform's links and contacts using a JSON Patch document.
+    /// Updates the platform's links and contacts
     /// </summary>
     [HttpPatch("settings")]
     [MapToApiVersion(NooApiVersions.Current)]
     [Authorize(Policy = PlatformPolicies.CanUpdateSettings)]
     [Produces(
-        null, StatusCodes.Status204NoContent,
+        null,
+        StatusCodes.Status204NoContent,
         StatusCodes.Status400BadRequest,
         StatusCodes.Status401Unauthorized,
         StatusCodes.Status403Forbidden

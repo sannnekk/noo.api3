@@ -30,27 +30,26 @@ public class PlatformService : IPlatformService
         _jsonPatchUpdateService = jsonPatchUpdateService;
     }
 
-    private static readonly JsonSerializerOptions _serializerOptions = new(JsonSerializerDefaults.Web)
+    private static readonly JsonSerializerOptions _serializerOptions = new(
+        JsonSerializerDefaults.Web
+    )
     {
-        Converters = { new HyphenLowerCaseStringEnumConverterFactory() }
+        Converters = { new HyphenLowerCaseStringEnumConverterFactory() },
     };
 
     /// <summary>
     /// The changelog is generated at release time and embedded into the
-    /// assembly, so it never changes at runtime and is parsed once per process.
+    /// assembly -> is parsed once per process
     /// </summary>
     private static readonly Lazy<IReadOnlyList<ChangeLogDTO>> _changelog = new(LoadChangelog);
 
     /// <summary>
     /// The version of the most recent release, which is the git tag the running
-    /// build was cut from. Falls back to the API contract version when the
-    /// changelog is empty (a repository with no tags yet).
+    /// build was cut from
     /// </summary>
     public string GetPlatformVersion()
     {
-        return _changelog.Value.Count > 0
-            ? _changelog.Value[0].Version
-            : NooApiVersions.Current;
+        return _changelog.Value.Count > 0 ? _changelog.Value[0].Version : NooApiVersions.Current;
     }
 
     public SearchResult<ChangeLogDTO> GetChangelog()
@@ -62,7 +61,6 @@ public class PlatformService : IPlatformService
 
     /// <summary>
     /// A transient default instance stands in until an admin saves for the first
-    /// time, so that the anonymous read never writes a row of its own.
     /// </summary>
     public async Task<PlatformSettingsModel> GetSettingsAsync()
     {
@@ -78,29 +76,31 @@ public class PlatformService : IPlatformService
 
     private static IReadOnlyList<ChangeLogDTO> LoadChangelog()
     {
-        using var stream = typeof(PlatformService).Assembly
-            .GetManifestResourceStream(_changelogResourceName)
+        using var stream =
+            typeof(PlatformService).Assembly.GetManifestResourceStream(_changelogResourceName)
             ?? throw new InvalidOperationException(
                 $"Embedded resource '{_changelogResourceName}' was not found."
             );
 
-        var entries = JsonSerializer.Deserialize<IReadOnlyList<ChangelogEntry>>(
-            stream,
-            _serializerOptions
-        ) ?? [];
+        var entries =
+            JsonSerializer.Deserialize<IReadOnlyList<ChangelogEntry>>(stream, _serializerOptions)
+            ?? [];
 
-        return [.. entries.Select(entry => new ChangeLogDTO
-        {
-            Version = entry.Version,
-            Date = Clock.ToMoscow(entry.Date),
-            Changes = entry.Changes
-        })];
+        return
+        [
+            .. entries.Select(entry => new ChangeLogDTO
+            {
+                Version = entry.Version,
+                Date = Clock.ToMoscow(entry.Date),
+                Changes = entry.Changes,
+            }),
+        ];
     }
 
     /// <summary>
     /// The on-disk shape of a changelog release. Kept separate from
     /// <see cref="ChangeLogDTO"/> so the generated file can carry an explicit
-    /// UTC offset, which is normalised to Moscow time on load.
+    /// UTC offset, which is normalised to Moscow time on load
     /// </summary>
     private sealed record ChangelogEntry
     {

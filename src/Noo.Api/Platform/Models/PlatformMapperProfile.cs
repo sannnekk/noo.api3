@@ -13,9 +13,6 @@ public class PlatformMapperProfile : Profile
 
         CreateMap<PlatformSettingsModel, UpdatePlatformSettingsDTO>();
 
-        // A member that came back null was not part of the patch, so only the
-        // ones carrying a value are written. Clearing a link is not offered —
-        // an empty footer link is a broken page, not a setting anyone wants.
         CreateMap<UpdatePlatformSettingsDTO, PlatformSettingsModel>()
             .ForMember(dest => dest.Id, opt => opt.Ignore())
             .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
