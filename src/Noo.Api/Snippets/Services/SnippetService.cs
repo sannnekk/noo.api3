@@ -1,7 +1,6 @@
 using AutoMapper;
 using Noo.Api.Core.DataAbstraction.Db;
 using Noo.Api.Core.Exceptions;
-using Noo.Api.Core.Exceptions.Http;
 using Noo.Api.Core.Request.Patching;
 using Noo.Api.Core.Utils.DI;
 using Noo.Api.Snippets.DTO;
@@ -39,15 +38,11 @@ public class SnippetService : ISnippetService
 
     public async Task DeleteSnippetAsync(Ulid userId, Ulid snippetId)
     {
-        var snippet = await _snippetRepository.GetByIdAsync(snippetId);
+        var snippet = await _snippetRepository.GetAsync(snippetId, userId);
+
         if (snippet == null)
         {
             return;
-        }
-
-        if (snippet.UserId != userId)
-        {
-            throw new NotFoundException();
         }
 
         _snippetRepository.Delete(snippet);

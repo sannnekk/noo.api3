@@ -16,7 +16,7 @@
 - [ ] Polls
 - [ ] SavedTasks
 - [ ] Sessions
-- [ ] Snippets
+- [x] Snippets
 - [ ] Statistics
 - [ ] Subjects
 - [ ] Support

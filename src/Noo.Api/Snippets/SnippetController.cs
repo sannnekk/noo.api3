@@ -27,7 +27,7 @@ public class SnippetController : ApiController
     }
 
     /// <summary>
-    /// Retrieves the snippets for the authenticated user.
+    /// Retrieves the snippets for the authenticated user
     /// </summary>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpGet]
@@ -47,7 +47,7 @@ public class SnippetController : ApiController
     }
 
     /// <summary>
-    /// Creates a new snippet for the authenticated user.
+    /// Creates a new snippet for the authenticated user
     /// </summary>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpPost]
@@ -69,7 +69,7 @@ public class SnippetController : ApiController
     }
 
     /// <summary>
-    /// Updates an existing snippet for the authenticated user.
+    /// Updates an existing snippet for the authenticated user
     /// </summary>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpPatch("{snippetId}")]
@@ -94,7 +94,7 @@ public class SnippetController : ApiController
     }
 
     /// <summary>
-    /// Deletes a snippet for the authenticated user.
+    /// Deletes a snippet for the authenticated user
     /// </summary>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpDelete("{snippetId}")]
