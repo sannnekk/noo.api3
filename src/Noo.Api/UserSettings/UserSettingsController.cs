@@ -19,14 +19,14 @@ public class UserSettingsController : ApiController
 {
     private readonly IUserSettingsService _userSettingsService;
 
-    public UserSettingsController(IUserSettingsService userSettingsService, IMapper mapper) : base(mapper)
+    public UserSettingsController(IUserSettingsService userSettingsService, IMapper mapper)
+        : base(mapper)
     {
         _userSettingsService = userSettingsService;
     }
 
     /// <summary>
-    /// Get the current user settings.
-    /// This includes theme, font size, and other user preferences.
+    /// Get the current user settings: font size and background image
     /// </summary>
     /// <remarks>
     /// This endpoint always returns settings and never null or NotFound.
@@ -36,7 +36,8 @@ public class UserSettingsController : ApiController
     [HttpGet]
     [Authorize(Policy = UserSettingsPolicies.CanGetUserSettings)]
     [Produces(
-        typeof(ApiResponseDTO<UserSettingsDTO>), StatusCodes.Status200OK,
+        typeof(ApiResponseDTO<UserSettingsDTO>),
+        StatusCodes.Status200OK,
         StatusCodes.Status401Unauthorized,
         StatusCodes.Status403Forbidden
     )]
@@ -49,23 +50,26 @@ public class UserSettingsController : ApiController
     }
 
     /// <summary>
-    /// Update the current user settings.
+    /// Update the current user settings
     /// </summary>
     /// <remarks>
     /// This update endpoint, unlike others, uses a full DTO instead of a patch document.
-    /// This is because user settings are typically small and it's easier to manage them as a whole. And they are always loaded as a whole
-    /// so partial updates are less relevant.
+    /// This is because user settings are typically small and it's easier to manage them as a whole
+    /// and they are always loaded as a whole
     /// </remarks>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpPatch]
     [Authorize(Policy = UserSettingsPolicies.CanPatchUserSettings)]
     [Produces(
-        null, StatusCodes.Status204NoContent,
+        null,
+        StatusCodes.Status204NoContent,
         StatusCodes.Status400BadRequest,
         StatusCodes.Status401Unauthorized,
         StatusCodes.Status403Forbidden
     )]
-    public async Task<IActionResult> PatchUserSettingsAsync([FromBody] UserSettingsUpdateDTO userSettings)
+    public async Task<IActionResult> PatchUserSettingsAsync(
+        [FromBody] UserSettingsUpdateDTO userSettings
+    )
     {
         var userId = User.GetId();
         await _userSettingsService.UpdateUserSettingsAsync(userId, userSettings);

@@ -36,7 +36,7 @@ public class MediaDownloadRepository : Repository<MediaDownloadModel>, IMediaDow
         var total = await DownloadersQuery(materialId, mediaId).CountAsync(cancellationToken);
 
         var items = await DownloadersPageQuery(materialId, mediaId, page, perPage)
-            .ToListAsync(cancellationToken)
+            .ToListAsync(cancellationToken);
 
         return new SearchResult<MediaDownloaderCounts>(items, total);
     }

@@ -12,20 +12,15 @@ public class UserSettingsService : IUserSettingsService
 
     private readonly IMapper _mapper;
 
-    public UserSettingsService(
-        IMapper mapper,
-        IUserSettingsRepository userSettingsRepository
-    )
+    public UserSettingsService(IMapper mapper, IUserSettingsRepository userSettingsRepository)
     {
         _userSettingsRepository = userSettingsRepository;
         _mapper = mapper;
     }
 
-    public async Task<UserSettingsModel> GetUserSettingsAsync(Ulid userId)
+    public Task<UserSettingsModel> GetUserSettingsAsync(Ulid userId)
     {
-        var settings = await _userSettingsRepository.GetOrCreateAsync(userId);
-
-        return settings;
+        return _userSettingsRepository.GetOrCreateAsync(userId);
     }
 
     public async Task UpdateUserSettingsAsync(Ulid userId, UserSettingsUpdateDTO userSettings)

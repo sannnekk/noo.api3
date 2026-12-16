@@ -1,0 +1,872 @@
+// Generated from MySQL schema `noo_next` for dbdiagram.io
+
+Project noo {
+  database_type: 'MySQL'
+}
+
+Table assigned_work {
+  id binary(16) [pk]
+  title varchar(512) [not null]
+  type "enum('Test','MiniTest','Phrase','TrialWork','SecondPart')" [not null]
+  attempt "tinyint unsigned" [not null]
+  solve_status "enum('NotSolved','InProgress','SolvedInDeadline','SolvedAfterDeadline')" [not null]
+  solve_deadline_at datetime
+  is_solve_deadline_shifted tinyint(1) [not null]
+  solved_at datetime
+  check_status "enum('NotChecked','InProgress','CheckedInDeadline','CheckedAfterDeadline','CheckedAutomatically')" [not null]
+  check_deadline_at datetime
+  checked_at datetime
+  is_check_deadline_shifted tinyint(1) [not null]
+  score "smallint unsigned"
+  max_score "smallint unsigned" [not null]
+  is_archived_by_student tinyint(1) [not null]
+  is_archived_by_mentors tinyint(1) [not null]
+  is_archived_by_assistants tinyint(1) [not null]
+  ExcludedTaskIds json
+  student_comment_id binary(16)
+  main_mentor_comment_id binary(16)
+  helper_mentor_comment_id binary(16)
+  student_id binary(16) [not null]
+  main_mentor_id binary(16)
+  helper_mentor_id binary(16)
+  work_id binary(16)
+  course_work_assignment_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    check_status [name: 'IX_assigned_work_check_status']
+    course_work_assignment_id [name: 'IX_assigned_work_course_work_assignment_id']
+    helper_mentor_comment_id [unique, name: 'IX_assigned_work_helper_mentor_comment_id']
+    helper_mentor_id [name: 'IX_assigned_work_helper_mentor_id']
+    main_mentor_comment_id [unique, name: 'IX_assigned_work_main_mentor_comment_id']
+    main_mentor_id [name: 'IX_assigned_work_main_mentor_id']
+    solve_status [name: 'IX_assigned_work_solve_status']
+    student_comment_id [unique, name: 'IX_assigned_work_student_comment_id']
+    student_id [name: 'IX_assigned_work_student_id']
+    title [name: 'IX_assigned_work_title']
+    work_id [name: 'IX_assigned_work_work_id']
+  }
+}
+
+Table assigned_work_answer {
+  id binary(16) [pk]
+  rich_text_content json
+  word_content varchar(63)
+  mentor_comment json
+  score "smallint unsigned"
+  max_score "smallint unsigned" [not null]
+  status "enum('NotSubmitted','Submitted','Checked')" [not null]
+  detailed_score json
+  task_id binary(16) [not null]
+  assigned_work_id binary(16) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    assigned_work_id [name: 'IX_assigned_work_answer_assigned_work_id']
+    task_id [name: 'IX_assigned_work_answer_task_id']
+  }
+}
+
+Table assigned_work_comment {
+  id binary(16) [pk]
+  content json
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+}
+
+Table assigned_work_history {
+  id binary(16) [pk]
+  type "enum('Created','StartedSolving','SolveDeadlineShifted','Solved','StartedChecking','CheckDeadlineShifted','Checked','SentOnRecheck','SentOnResolve','HelperMentorAdded','MainMentorChanged')" [not null]
+  changed_at datetime [not null]
+  value json
+  assigned_work_id binary(16) [not null]
+  changed_by_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    assigned_work_id [name: 'IX_assigned_work_history_assigned_work_id']
+    changed_by_id [name: 'IX_assigned_work_history_changed_by_id']
+  }
+}
+
+Table calendar_event {
+  id binary(16) [pk]
+  user_id binary(16) [not null]
+  assigned_work_id binary(16)
+  type "enum('Custom','AssignedWorkCheckDeadline','AssignedWorkSolveDeadline','AssignedWorkChecked','AssignedWorkSolved')" [not null]
+  title varchar(255) [not null]
+  description varchar(512)
+  start_datetime datetime [not null]
+  end_datetime datetime
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    assigned_work_id [name: 'IX_calendar_event_assigned_work_id']
+    start_datetime [name: 'IX_calendar_event_start_datetime']
+    user_id [name: 'IX_calendar_event_user_id']
+  }
+}
+
+Table course {
+  id binary(16) [pk]
+  name varchar(255) [not null]
+  start_date datetime
+  end_date datetime
+  description text
+  thumbnail_id binary(16)
+  subject_id binary(16)
+  is_deleted tinyint(1) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  is_archived tinyint(1) [not null, default: 0]
+
+  indexes {
+    name [name: 'IX_course_name']
+    subject_id [name: 'IX_course_subject_id']
+    thumbnail_id [name: 'IX_course_thumbnail_id']
+  }
+}
+
+Table course_audience {
+  id binary(16) [pk]
+  course_id binary(16) [not null]
+  kind "enum('Everyone','SubscriptionTier')" [not null]
+  target_id binary(16)
+  granted_by_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    (course_id, kind, target_id) [unique, name: 'IX_course_audience_course_id_kind_target_id']
+    granted_by_id [name: 'IX_course_audience_granted_by_id']
+  }
+}
+
+Table course_chapter {
+  id binary(16) [pk]
+  title varchar(255) [not null]
+  color varchar(63)
+  is_active tinyint(1) [not null]
+  course_id binary(16) [not null]
+  parent_chapter_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  order int [not null]
+  publish_at datetime
+
+  indexes {
+    course_id [name: 'IX_course_chapter_course_id']
+    parent_chapter_id [name: 'IX_course_chapter_parent_chapter_id']
+  }
+}
+
+Table course_material {
+  id binary(16) [pk]
+  title varchar(255) [not null]
+  title_color varchar(63)
+  is_active tinyint(1) [not null]
+  publish_at datetime
+  chapter_id binary(16) [not null]
+  content_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  order int [not null]
+  is_pinned tinyint(1) [not null, default: 0]
+
+  indexes {
+    chapter_id [name: 'IX_course_material_chapter_id']
+    content_id [unique, name: 'IX_course_material_content_id']
+  }
+}
+
+Table course_material_content {
+  id binary(16) [pk]
+  content json
+  poll_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    poll_id [name: 'IX_course_material_content_poll_id']
+  }
+}
+
+Table course_material_content_mm_CourseMaterialContents_media {
+  course_material_content_id binary(16) [not null]
+  media_id binary(16) [not null]
+
+  indexes {
+    (course_material_content_id, media_id) [pk]
+    media_id [name: 'IX_course_material_content_mm_CourseMaterialContents_media_medi~']
+  }
+}
+
+Table course_material_content_mm_CourseMaterialContents_nootube_video {
+  course_material_content_id binary(16) [not null]
+  noo_tube_video_id binary(16) [not null]
+
+  indexes {
+    (course_material_content_id, noo_tube_video_id) [pk]
+    noo_tube_video_id [name: 'IX_course_material_content_mm_CourseMaterialContents_nootube_vi~']
+  }
+}
+
+Table course_membership {
+  id binary(16) [pk]
+  is_active tinyint(1) [not null]
+  is_archived tinyint(1) [not null]
+  course_id binary(16) [not null]
+  student_id binary(16) [not null]
+  assigner_id binary(16)
+  type "enum('ManualAssigned','ExternalAssigned','Subscription')" [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    assigner_id [name: 'IX_course_membership_assigner_id']
+    (course_id, student_id) [unique, name: 'IX_course_membership_course_id_student_id']
+    student_id [name: 'IX_course_membership_student_id']
+  }
+}
+
+Table course_mm_CoursesAsAuthor_user {
+  user_id binary(16) [not null]
+  course_id binary(16) [not null]
+
+  indexes {
+    (user_id, course_id) [pk]
+    course_id [name: 'IX_course_mm_CoursesAsAuthor_user_course_id']
+  }
+}
+
+Table course_mm_CoursesAsEditor_user {
+  course_id binary(16) [not null]
+  user_id binary(16) [not null]
+
+  indexes {
+    (course_id, user_id) [pk]
+    user_id [name: 'IX_course_mm_CoursesAsEditor_user_user_id']
+  }
+}
+
+Table course_reaction {
+  id binary(16) [pk]
+  material_id binary(16) [not null]
+  user_id binary(16) [not null]
+  reaction "enum('Check','Thinking')" [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    (material_id, user_id) [unique, name: 'IX_course_reaction_material_id_user_id']
+    user_id [name: 'IX_course_reaction_user_id']
+  }
+}
+
+Table course_student_state {
+  id binary(16) [pk]
+  course_id binary(16) [not null]
+  student_id binary(16) [not null]
+  is_pinned tinyint(1) [not null]
+  is_archived tinyint(1) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    (course_id, student_id) [unique, name: 'IX_course_student_state_course_id_student_id']
+    student_id [name: 'IX_course_student_state_student_id']
+  }
+}
+
+Table course_work_assignment {
+  id binary(16) [pk]
+  course_material_content_id binary(16) [not null]
+  work_id binary(16) [not null]
+  note varchar(255)
+  is_active tinyint(1) [not null]
+  deactivated_at datetime
+  solve_deadline_at datetime
+  check_deadline_at datetime
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  order int [not null]
+
+  indexes {
+    course_material_content_id [name: 'IX_course_work_assignment_course_material_content_id']
+    work_id [name: 'IX_course_work_assignment_work_id']
+  }
+}
+
+Table google_sheets_integration {
+  id binary(16) [pk]
+  name varchar(255) [not null]
+  type "enum('Users','Courses','PollResults','AssignedWorks')" [not null]
+  last_run_at datetime
+  status "enum('Active','Inactive','Error')" [not null]
+  last_error_text text
+  google_auth_data json [not null]
+  spreadsheet_id varchar(127)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  consecutive_failure_count "tinyint unsigned" [not null, default: 0]
+  last_row_count int
+  next_run_at datetime
+  owner_id binary(16) [not null, default: '0x']
+  parameters json [not null]
+  run_started_at datetime
+  run_state "enum('Idle','Queued','Running')" [not null, default: 'Idle']
+  schedule "enum('Manual','Hourly','Daily','Weekly')" [not null, default: 'Manual']
+
+  indexes {
+    owner_id [name: 'IX_google_sheets_integration_owner_id']
+  }
+}
+
+Table media {
+  id binary(16) [pk]
+  hash varchar(512) [not null]
+  path varchar(255) [not null]
+  name varchar(255) [not null]
+  actual_name varchar(255) [not null]
+  extension varchar(15) [not null]
+  size int [not null]
+  category "enum('UserAvatar','VideoCover','VideoRichText','CourseCover','CourseAttachment','CourseRichText','WorkRichText','ProfileBackground','AssignedWorkStudentRichText','AssignedWorkMentorRichText','AssignedWorkStudentCommentRichText','AssignedWorkMentorCommentRichText','HelpRichText','SnippetRichText','PollAnswerFile')" [not null]
+  status "enum('Pending','Completed')" [not null]
+  entity_id binary(16)
+  owner_id binary(16) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  order int [not null]
+
+  indexes {
+    category [name: 'IX_media_category']
+    hash [name: 'IX_media_hash']
+    owner_id [name: 'IX_media_owner_id']
+  }
+}
+
+Table media_download {
+  id binary(16) [pk]
+  media_id binary(16) [not null]
+  user_id binary(16) [not null]
+  course_material_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    (course_material_id, id) [name: 'IX_media_download_course_material_id_id']
+    (media_id, id) [name: 'IX_media_download_media_id_id']
+    (user_id, id) [name: 'IX_media_download_user_id_id']
+  }
+}
+
+Table media_mm_Medias_poll_answer {
+  media_id binary(16) [not null]
+  poll_answer_id binary(16) [not null]
+
+  indexes {
+    (media_id, poll_answer_id) [pk]
+    poll_answer_id [name: 'IX_media_mm_Medias_poll_answer_poll_answer_id']
+  }
+}
+
+Table mentor_assignment {
+  id binary(16) [pk]
+  mentor_id binary(16) [not null]
+  student_id binary(16) [not null]
+  subject_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    mentor_id [name: 'IX_mentor_assignment_mentor_id']
+    (student_id, mentor_id, subject_id) [unique, name: 'IX_mentor_assignment_student_id_mentor_id_subject_id']
+    subject_id [name: 'IX_mentor_assignment_subject_id']
+  }
+}
+
+Table nootube_video {
+  id binary(16) [pk]
+  title varchar(255) [not null]
+  description varchar(512)
+  thumbnail_id binary(16)
+  external_identifier varchar(255)
+  external_url varchar(512)
+  external_thumbnail_url varchar(512)
+  service_type "enum('kinescope')" [not null]
+  state "enum('NotUploaded','Uploading','Encoding','Uploaded','Published')" [not null]
+  duration "mediumint unsigned"
+  published_at datetime
+  uploaded_by_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  is_active tinyint(1) [not null, default: 0]
+  is_listed tinyint(1) [not null, default: 0]
+
+  indexes {
+    thumbnail_id [unique, name: 'IX_nootube_video_thumbnail_id']
+    uploaded_by_id [name: 'IX_nootube_video_uploaded_by_id']
+  }
+}
+
+Table nootube_video_comment {
+  id binary(16) [pk]
+  video_id binary(16) [not null]
+  user_id binary(16) [not null]
+  content varchar(512) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    user_id [name: 'IX_nootube_video_comment_user_id']
+    video_id [name: 'IX_nootube_video_comment_video_id']
+  }
+}
+
+Table nootube_video_favourite {
+  id binary(16) [pk]
+  user_id binary(16) [not null]
+  video_id binary(16) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    (user_id, video_id) [unique, name: 'IX_nootube_video_favourite_user_id_video_id']
+    video_id [name: 'IX_nootube_video_favourite_video_id']
+  }
+}
+
+Table nootube_video_reaction {
+  id binary(16) [pk]
+  user_id binary(16) [not null]
+  video_id binary(16) [not null]
+  reaction "enum('Like','Dislike','Heart','Laugh','Sad','Mindblowing')" [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    (user_id, video_id) [unique, name: 'IX_nootube_video_reaction_user_id_video_id']
+    video_id [name: 'IX_nootube_video_reaction_video_id']
+  }
+}
+
+Table notification {
+  id binary(16) [pk]
+  user_id binary(16) [not null]
+  type varchar(63) [not null]
+  title varchar(127) [not null]
+  message varchar(512) [not null]
+  is_read tinyint(1) [not null]
+  is_banner tinyint(1) [not null]
+  link json
+  link_text varchar(63)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    user_id [name: 'IX_notification_user_id']
+  }
+}
+
+Table platform_settings {
+  id binary(16) [pk]
+  shop_link varchar(255) [not null]
+  privacy_policy_link varchar(255) [not null]
+  terms_link varchar(255) [not null]
+  support_chat_link varchar(255) [not null]
+  support_chat_name varchar(255) [not null]
+  support_email varchar(255) [not null]
+  support_response_time varchar(255) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+}
+
+Table poll {
+  id binary(16) [pk]
+  title varchar(255) [not null]
+  description varchar(512)
+  is_active tinyint(1) [not null]
+  expires_at datetime
+  is_auth_required tinyint(1) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+}
+
+Table poll_answer {
+  id binary(16) [pk]
+  poll_question_id binary(16) [not null]
+  value json [not null]
+  PollParticipationModelId binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    poll_question_id [name: 'IX_poll_answer_poll_question_id']
+    PollParticipationModelId [name: 'IX_poll_answer_PollParticipationModelId']
+  }
+}
+
+Table poll_participation {
+  id binary(16) [pk]
+  poll_id binary(16) [not null]
+  user_type "enum('AuthenticatedUser','TelegramUser')" [not null]
+  user_external_identifier varchar(255)
+  user_external_data json
+  user_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    poll_id [name: 'IX_poll_participation_poll_id']
+    user_id [name: 'IX_poll_participation_user_id']
+  }
+}
+
+Table poll_question {
+  id binary(16) [pk]
+  poll_id binary(16) [not null]
+  title varchar(255) [not null]
+  description varchar(512)
+  is_required tinyint(1) [not null]
+  type "enum('Checkbox','SingleChoice','MultipleChoice','Text','Number','Date','DateTime','Rating','Files')" [not null]
+  config json
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  order int [not null]
+
+  indexes {
+    poll_id [name: 'IX_poll_question_poll_id']
+  }
+}
+
+Table push_subscription {
+  id binary(16) [pk]
+  user_id binary(16) [not null]
+  endpoint varchar(1024) [not null]
+  p256dh varchar(127) [not null]
+  auth varchar(63) [not null]
+  user_agent varchar(512)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    endpoint [unique, name: 'IX_push_subscription_endpoint']
+    user_id [name: 'IX_push_subscription_user_id']
+  }
+}
+
+Table refresh_token {
+  id binary(16) [pk]
+  token_hash varchar(63) [not null]
+  expires_at datetime [not null]
+  used_at datetime
+  session_id binary(16) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    session_id [name: 'IX_refresh_token_session_id']
+    token_hash [unique, name: 'IX_refresh_token_token_hash']
+  }
+}
+
+Table saved_task {
+  id binary(16) [pk]
+  user_id binary(16) [not null]
+  task_id binary(16) [not null]
+  assigned_work_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    assigned_work_id [name: 'IX_saved_task_assigned_work_id']
+    task_id [name: 'IX_saved_task_task_id']
+    (user_id, task_id) [unique, name: 'IX_saved_task_user_id_task_id']
+  }
+}
+
+Table session {
+  id binary(16) [pk]
+  ip_address varchar(63)
+  device_id varchar(255)
+  user_agent varchar(255)
+  device varchar(255)
+  device_type "enum('desktop','mobile','tablet','unknown')" [not null]
+  os varchar(255)
+  browser varchar(255)
+  last_request_at timestamp(6)
+  user_id binary(16) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    user_id [name: 'IX_session_user_id']
+  }
+}
+
+Table snippet {
+  id binary(16) [pk]
+  name varchar(63) [not null]
+  content json
+  user_id binary(16) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    user_id [name: 'IX_snippet_user_id']
+  }
+}
+
+Table subject {
+  id binary(16) [pk]
+  name varchar(63) [not null]
+  color varchar(63) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+}
+
+Table support_article {
+  id binary(16) [pk]
+  title varchar(255) [not null]
+  content json [not null]
+  is_active tinyint(1) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  order int [not null]
+  category "enum('Courses','Payment','Works')" [not null, default: 'Courses']
+  slug varchar(255) [not null, default: '']
+}
+
+Table support_faq_item {
+  id binary(16) [pk]
+  question varchar(255) [not null]
+  answer json [not null]
+  is_active tinyint(1) [not null]
+  category "enum('Courses','Payment','Works')"
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  order int [not null]
+}
+
+Table token {
+  id binary(16) [pk]
+  token varchar(63) [not null]
+  expires_at datetime [not null]
+  type "enum('EmailVerification','EmailChange','PasswordReset')" [not null]
+  payload varchar(127)
+  user_id binary(16) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    user_id [name: 'IX_token_user_id']
+  }
+}
+
+Table user {
+  id binary(16) [pk]
+  name varchar(255) [not null]
+  username varchar(63) [not null]
+  email varchar(255)
+  telegram_id varchar(63)
+  telegram_username varchar(255)
+  password_hash varchar(255)
+  role "enum('student','mentor','assistant','teacher','admin')" [not null]
+  is_blocked tinyint(1) [not null]
+  is_verified tinyint(1) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  phone varchar(31)
+
+  indexes {
+    email [unique, name: 'IX_user_email']
+    name [name: 'IX_user_name']
+    telegram_id [unique, name: 'IX_user_telegram_id']
+    telegram_username [name: 'IX_user_telegram_username']
+    username [unique, name: 'IX_user_username']
+  }
+}
+
+Table user_avatar {
+  id binary(16) [pk]
+  avatar_type "enum('None','Custom','Telegram','External')" [not null]
+  avatar_url varchar(255) [not null]
+  media_id binary(16)
+  user_id binary(16) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    media_id [unique, name: 'IX_user_avatar_media_id']
+    user_id [unique, name: 'IX_user_avatar_user_id']
+  }
+}
+
+Table user_history {
+  id binary(16) [pk]
+  type varchar(63) [not null]
+  subject_user_id binary(16) [not null]
+  actor_user_id binary(16)
+  payload json
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    (actor_user_id, id) [name: 'IX_user_history_actor_user_id_id']
+    (subject_user_id, id) [name: 'IX_user_history_subject_user_id_id']
+  }
+}
+
+Table user_identity {
+  id binary(16) [pk]
+  provider "enum('Yandex','Vk')" [not null]
+  subject_id varchar(127) [not null]
+  email varchar(255)
+  display_name varchar(255)
+  last_login_at datetime
+  user_id binary(16) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+
+  indexes {
+    (provider, subject_id) [unique, name: 'IX_user_identity_provider_subject_id']
+    (user_id, provider) [unique, name: 'IX_user_identity_user_id_provider']
+  }
+}
+
+Table user_settings {
+  id binary(16) [pk]
+  user_id binary(16) [not null]
+  font_size "enum('small','normal','large')"
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  background_image_id binary(16)
+
+  indexes {
+    background_image_id [unique, name: 'IX_user_settings_background_image_id']
+    user_id [unique, name: 'IX_user_settings_user_id']
+  }
+}
+
+Table work {
+  id binary(16) [pk]
+  title varchar(255) [not null]
+  type "enum('Test','MiniTest','Phrase','TrialWork','SecondPart')" [not null]
+  description varchar(255)
+  subject_id binary(16)
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  max_score "smallint unsigned" [not null, default: 0]
+
+  indexes {
+    subject_id [name: 'IX_work_subject_id']
+    title [name: 'IX_work_title']
+    type [name: 'IX_work_type']
+  }
+}
+
+Table work_task {
+  id binary(16) [pk]
+  content json [not null]
+  solve_hint json
+  explanation json
+  right_answers varchar(512)
+  type "enum('Word','Text','Essay','FinalEssay','Dictation')" [not null]
+  check_strategy "enum('Manual','ExactMatchOrZero','ExactMatchWithWrongCharacter','MultipleChoice','Sequence')" [not null]
+  max_score "tinyint unsigned" [not null]
+  show_answer_before_check tinyint(1) [not null]
+  check_one_by_one tinyint(1) [not null]
+  work_id binary(16) [not null]
+  created_at timestamp(6) [not null, default: `CURRENT_TIMESTAMP(6)`]
+  updated_at timestamp(6)
+  order int [not null]
+
+  indexes {
+    work_id [name: 'IX_work_task_work_id']
+  }
+}
+
+Ref FK_assigned_work_assigned_work_comment_helper_mentor_comment_id: assigned_work.helper_mentor_comment_id > assigned_work_comment.id [delete: set null]
+Ref FK_assigned_work_assigned_work_comment_main_mentor_comment_id: assigned_work.main_mentor_comment_id > assigned_work_comment.id [delete: set null]
+Ref FK_assigned_work_assigned_work_comment_student_comment_id: assigned_work.student_comment_id > assigned_work_comment.id [delete: set null]
+Ref "FK_assigned_work_course_work_assignment_course_work_assignment_~": assigned_work.course_work_assignment_id > course_work_assignment.id [delete: set null]
+Ref FK_assigned_work_user_helper_mentor_id: assigned_work.helper_mentor_id > user.id [delete: set null]
+Ref FK_assigned_work_user_main_mentor_id: assigned_work.main_mentor_id > user.id [delete: no action]
+Ref FK_assigned_work_user_student_id: assigned_work.student_id > user.id [delete: no action]
+Ref FK_assigned_work_work_work_id: assigned_work.work_id > work.id [delete: set null]
+Ref FK_assigned_work_answer_assigned_work_assigned_work_id: assigned_work_answer.assigned_work_id > assigned_work.id [delete: cascade]
+Ref FK_assigned_work_answer_work_task_task_id: assigned_work_answer.task_id > work_task.id [delete: cascade]
+Ref FK_assigned_work_history_assigned_work_assigned_work_id: assigned_work_history.assigned_work_id > assigned_work.id [delete: cascade]
+Ref FK_assigned_work_history_user_changed_by_id: assigned_work_history.changed_by_id > user.id [delete: set null]
+Ref FK_calendar_event_assigned_work_assigned_work_id: calendar_event.assigned_work_id > assigned_work.id [delete: cascade]
+Ref FK_calendar_event_user_user_id: calendar_event.user_id > user.id [delete: cascade]
+Ref FK_course_media_thumbnail_id: course.thumbnail_id > media.id [delete: set null]
+Ref FK_course_subject_subject_id: course.subject_id > subject.id [delete: set null]
+Ref FK_course_audience_course_course_id: course_audience.course_id > course.id [delete: cascade]
+Ref FK_course_audience_user_granted_by_id: course_audience.granted_by_id > user.id [delete: set null]
+Ref FK_course_chapter_course_chapter_parent_chapter_id: course_chapter.parent_chapter_id > course_chapter.id [delete: cascade]
+Ref FK_course_chapter_course_course_id: course_chapter.course_id > course.id [delete: cascade]
+Ref FK_course_material_course_chapter_chapter_id: course_material.chapter_id > course_chapter.id [delete: cascade]
+Ref FK_course_material_course_material_content_content_id: course_material.content_id > course_material_content.id [delete: no action]
+Ref FK_course_material_content_poll_poll_id: course_material_content.poll_id > poll.id [delete: no action]
+Ref "FK_course_material_content_mm_CourseMaterialContents_media_cour~": course_material_content_mm_CourseMaterialContents_media.course_material_content_id > course_material_content.id [delete: cascade]
+Ref "FK_course_material_content_mm_CourseMaterialContents_media_medi~": course_material_content_mm_CourseMaterialContents_media.media_id > media.id [delete: cascade]
+Ref "FK_course_material_content_mm_CourseMaterialContents_nootube_vi~": course_material_content_mm_CourseMaterialContents_nootube_video.course_material_content_id > course_material_content.id [delete: cascade]
+Ref "FK_course_material_content_mm_CourseMaterialContents_nootube_v~1": course_material_content_mm_CourseMaterialContents_nootube_video.noo_tube_video_id > nootube_video.id [delete: cascade]
+Ref FK_course_membership_course_course_id: course_membership.course_id > course.id [delete: cascade]
+Ref FK_course_membership_user_assigner_id: course_membership.assigner_id > user.id [delete: set null]
+Ref FK_course_membership_user_student_id: course_membership.student_id > user.id [delete: cascade]
+Ref FK_course_mm_CoursesAsAuthor_user_course_course_id: course_mm_CoursesAsAuthor_user.course_id > course.id [delete: cascade]
+Ref FK_course_mm_CoursesAsAuthor_user_user_user_id: course_mm_CoursesAsAuthor_user.user_id > user.id [delete: cascade]
+Ref FK_course_mm_CoursesAsEditor_user_course_course_id: course_mm_CoursesAsEditor_user.course_id > course.id [delete: cascade]
+Ref FK_course_mm_CoursesAsEditor_user_user_user_id: course_mm_CoursesAsEditor_user.user_id > user.id [delete: cascade]
+Ref FK_course_reaction_course_material_material_id: course_reaction.material_id > course_material.id [delete: cascade]
+Ref FK_course_reaction_user_user_id: course_reaction.user_id > user.id [delete: cascade]
+Ref FK_course_student_state_course_course_id: course_student_state.course_id > course.id [delete: cascade]
+Ref FK_course_student_state_user_student_id: course_student_state.student_id > user.id [delete: cascade]
+Ref "FK_course_work_assignment_course_material_content_course_materi~": course_work_assignment.course_material_content_id > course_material_content.id [delete: cascade]
+Ref FK_course_work_assignment_work_work_id: course_work_assignment.work_id > work.id [delete: cascade]
+Ref FK_google_sheets_integration_user_owner_id: google_sheets_integration.owner_id > user.id [delete: cascade]
+Ref FK_media_download_course_material_course_material_id: media_download.course_material_id > course_material.id [delete: set null]
+Ref FK_media_download_media_media_id: media_download.media_id > media.id [delete: cascade]
+Ref FK_media_download_user_user_id: media_download.user_id > user.id [delete: cascade]
+Ref FK_media_mm_Medias_poll_answer_media_media_id: media_mm_Medias_poll_answer.media_id > media.id [delete: cascade]
+Ref FK_media_mm_Medias_poll_answer_poll_answer_poll_answer_id: media_mm_Medias_poll_answer.poll_answer_id > poll_answer.id [delete: cascade]
+Ref FK_mentor_assignment_subject_subject_id: mentor_assignment.subject_id > subject.id [delete: set null]
+Ref FK_mentor_assignment_user_mentor_id: mentor_assignment.mentor_id > user.id [delete: cascade]
+Ref FK_mentor_assignment_user_student_id: mentor_assignment.student_id > user.id [delete: cascade]
+Ref FK_nootube_video_media_thumbnail_id: nootube_video.thumbnail_id > media.id [delete: set null]
+Ref FK_nootube_video_user_uploaded_by_id: nootube_video.uploaded_by_id > user.id [delete: set null]
+Ref FK_nootube_video_comment_nootube_video_video_id: nootube_video_comment.video_id > nootube_video.id [delete: cascade]
+Ref FK_nootube_video_comment_user_user_id: nootube_video_comment.user_id > user.id [delete: cascade]
+Ref FK_nootube_video_favourite_nootube_video_video_id: nootube_video_favourite.video_id > nootube_video.id [delete: cascade]
+Ref FK_nootube_video_favourite_user_user_id: nootube_video_favourite.user_id > user.id [delete: cascade]
+Ref FK_nootube_video_reaction_nootube_video_video_id: nootube_video_reaction.video_id > nootube_video.id [delete: cascade]
+Ref FK_nootube_video_reaction_user_user_id: nootube_video_reaction.user_id > user.id [delete: cascade]
+Ref FK_notification_user_user_id: notification.user_id > user.id [delete: cascade]
+Ref FK_poll_answer_poll_participation_PollParticipationModelId: poll_answer.PollParticipationModelId > poll_participation.id [delete: no action]
+Ref FK_poll_answer_poll_question_poll_question_id: poll_answer.poll_question_id > poll_question.id [delete: cascade]
+Ref FK_poll_participation_poll_poll_id: poll_participation.poll_id > poll.id [delete: cascade]
+Ref FK_poll_participation_user_user_id: poll_participation.user_id > user.id [delete: cascade]
+Ref FK_poll_question_poll_poll_id: poll_question.poll_id > poll.id [delete: cascade]
+Ref FK_push_subscription_user_user_id: push_subscription.user_id > user.id [delete: cascade]
+Ref FK_refresh_token_session_session_id: refresh_token.session_id > session.id [delete: cascade]
+Ref FK_saved_task_assigned_work_assigned_work_id: saved_task.assigned_work_id > assigned_work.id [delete: set null]
+Ref FK_saved_task_user_user_id: saved_task.user_id > user.id [delete: cascade]
+Ref FK_saved_task_work_task_task_id: saved_task.task_id > work_task.id [delete: cascade]
+Ref FK_session_user_user_id: session.user_id > user.id [delete: cascade]
+Ref FK_snippet_user_user_id: snippet.user_id > user.id [delete: cascade]
+Ref FK_token_user_user_id: token.user_id > user.id [delete: cascade]
+Ref FK_user_avatar_media_media_id: user_avatar.media_id > media.id [delete: set null]
+Ref FK_user_avatar_user_user_id: user_avatar.user_id > user.id [delete: cascade]
+Ref FK_user_history_user_actor_user_id: user_history.actor_user_id > user.id [delete: set null]
+Ref FK_user_history_user_subject_user_id: user_history.subject_user_id > user.id [delete: cascade]
+Ref FK_user_identity_user_user_id: user_identity.user_id > user.id [delete: cascade]
+Ref FK_user_settings_media_background_image_id: user_settings.background_image_id > media.id [delete: cascade]
+Ref FK_user_settings_user_user_id: user_settings.user_id > user.id [delete: cascade]
+Ref FK_work_subject_subject_id: work.subject_id > subject.id [delete: set null]
+Ref FK_work_task_work_work_id: work_task.work_id > work.id [delete: cascade]
