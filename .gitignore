@@ -2,6 +2,8 @@
 var/*.pem
 obj
 bin
+obj\\*
+bin\\*
 Debug
 appsettings.json
 appsettings.Testing.json
