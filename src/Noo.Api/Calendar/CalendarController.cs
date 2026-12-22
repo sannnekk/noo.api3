@@ -26,7 +26,7 @@ public class CalendarController : ApiController
     }
 
     /// <summary>
-    /// Gets the current user's calendar events.
+    /// Gets the current user's calendar events
     /// </summary>
     [HttpGet("{userId}/{year}/{month}")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -50,7 +50,7 @@ public class CalendarController : ApiController
     }
 
     /// <summary>
-    /// Creates a new calendar event for the current user.
+    /// Creates a new calendar event for the current user
     /// </summary>
     [HttpPost]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -71,7 +71,7 @@ public class CalendarController : ApiController
     }
 
     /// <summary>
-    /// Deletes a calendar event by its ID.
+    /// Deletes a calendar event by its ID
     /// </summary>
     [HttpDelete("{id}")]
     [MapToApiVersion(NooApiVersions.Current)]

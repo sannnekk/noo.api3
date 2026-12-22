@@ -3,7 +3,7 @@ namespace Noo.Api.Calendar.Types;
 public enum CalendarEventType
 {
     /// <summary>
-    /// Event type when the user adds it manually.
+    /// Event type when the user adds it manually
     /// </summary>
     Custom,
 

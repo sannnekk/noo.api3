@@ -4,7 +4,7 @@
 
 - [ ] AssignedWorks
 - [x] Auth
-- [ ] Calendar
+- [x] Calendar
 - [ ] Core
 - [ ] Courses
 - [ ] GoogleSheetsIntegrations
