@@ -85,7 +85,10 @@ public class SavedTaskService : ISavedTaskService
 
     public Task<IEnumerable<SavedTaskReferenceDTO>> GetReferencesAsync(Ulid? assignedWorkId)
     {
-        return _savedTaskRepository.GetReferencesAsync(_currentUser.RequireUserId(), assignedWorkId);
+        return _savedTaskRepository.GetReferencesAsync(
+            _currentUser.RequireUserId(),
+            assignedWorkId
+        );
     }
 
     public async Task DeleteSavedTaskAsync(Ulid savedTaskId)
@@ -115,8 +118,6 @@ public class SavedTaskService : ISavedTaskService
             throw new NotEnoughSavedTasksException();
         }
 
-        // A deck of every card the subject holds is still a deck; asking for
-        // more than that is not an error, it just runs out.
         var deckSize = Math.Clamp(count, SavedTaskConfig.MinQuizCardCount, available);
 
         return await _savedTaskRepository.GetRandomAsync(userId, subjectId, deckSize);

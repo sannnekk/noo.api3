@@ -11,8 +11,6 @@ public class SavedTaskPolicies : IPolicyRegistrar
 
     public void RegisterPolicies(AuthorizationOptions options)
     {
-        // Saved tasks are a student's own revision pile, so the whole module is
-        // closed to every other role.
         options.AddPolicy(
             CanSaveTask,
             policy =>

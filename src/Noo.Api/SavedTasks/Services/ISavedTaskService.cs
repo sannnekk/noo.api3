@@ -14,13 +14,13 @@ public interface ISavedTaskService
 
     /// <summary>
     /// The subjects the current student can run a quiz on, with how many cards
-    /// each holds.
+    /// each holds
     /// </summary>
     Task<IEnumerable<SavedTaskSubjectDTO>> GetSubjectSummariesAsync();
 
     /// <summary>
     /// A random deck for a quiz. Throws when the subject holds fewer than
-    /// <see cref="SavedTaskConfig.MinQuizCardCount"/> cards.
+    /// <see cref="SavedTaskConfig.MinQuizCardCount"/> cards
     /// </summary>
     Task<IEnumerable<SavedTaskModel>> GetQuizDeckAsync(Ulid? subjectId, int count);
 

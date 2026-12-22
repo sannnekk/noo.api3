@@ -27,7 +27,7 @@ public class SavedTaskController : ApiController
     }
 
     /// <summary>
-    /// Get a paginated list of the authenticated student's saved tasks.
+    /// Get a paginated list of the student's saved tasks
     /// </summary>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpGet]
@@ -48,11 +48,11 @@ public class SavedTaskController : ApiController
 
     /// <summary>
     /// Get the authenticated student's saved tasks as bare references,
-    /// optionally only the ones saved from one assigned work.
+    /// optionally only the ones saved from one assigned work
     /// </summary>
     /// <remarks>
     /// Lets a work page tell saved tasks from unsaved ones without pulling the
-    /// saved tasks themselves, content and all.
+    /// saved tasks themselves
     /// </remarks>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpGet("reference")]
@@ -71,8 +71,8 @@ public class SavedTaskController : ApiController
     }
 
     /// <summary>
-    /// Get the subjects the authenticated student has saved tasks on, with how
-    /// many on each. What a quiz is set up from.
+    /// Get the subjects the student has saved tasks on, with how
+    /// many on each
     /// </summary>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpGet("subject")]
@@ -91,8 +91,8 @@ public class SavedTaskController : ApiController
     }
 
     /// <summary>
-    /// Get a random deck of the authenticated student's saved tasks to run a
-    /// quiz on, optionally drawn from one subject only.
+    /// Get a random deck of the student's saved tasks to run a
+    /// quiz on, optionally drawn from one subject only
     /// </summary>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpGet("quiz")]
@@ -107,7 +107,8 @@ public class SavedTaskController : ApiController
     )]
     public async Task<IActionResult> GetQuizDeckAsync(
         [FromQuery] Ulid? subjectId,
-        [FromQuery] [Range(SavedTaskConfig.MinQuizCardCount, SavedTaskConfig.MaxQuizCardCount)]
+        [FromQuery]
+        [Range(SavedTaskConfig.MinQuizCardCount, SavedTaskConfig.MaxQuizCardCount)]
             int count = SavedTaskConfig.MinQuizCardCount
     )
     {
@@ -119,7 +120,7 @@ public class SavedTaskController : ApiController
     }
 
     /// <summary>
-    /// Check an answer to one saved task against its answer key.
+    /// Check an answer to one saved task against its answer key
     /// </summary>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpPost("{savedTaskId}/check")]
@@ -143,7 +144,7 @@ public class SavedTaskController : ApiController
     }
 
     /// <summary>
-    /// Save a task of a checked assigned work of the authenticated student.
+    /// Save a task of a checked assigned work of the student
     /// </summary>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpPost]
@@ -165,7 +166,7 @@ public class SavedTaskController : ApiController
     }
 
     /// <summary>
-    /// Remove a saved task.
+    /// Remove a saved task
     /// </summary>
     [MapToApiVersion(NooApiVersions.Current)]
     [HttpDelete("{savedTaskId}")]
