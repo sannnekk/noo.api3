@@ -55,16 +55,19 @@ public class UserSettingsServiceTests
         context.GetDbSet<UserSettingsModel>().Add(new UserSettingsModel { UserId = userId });
         await context.SaveChangesAsync();
 
-        await service.UpdateUserSettingsAsync(userId, new UserSettingsUpdateDTO
-        {
-            FontSize = FontSize.Large
-        });
+        await service.UpdateUserSettingsAsync(
+            userId,
+            new UserSettingsUpdateDTO { FontSize = FontSize.Large }
+        );
         await uow.Object.CommitAsync();
 
         // Verify persisted values in a fresh context to avoid tracking issues
         using var verifyCtx = TestHelpers.CreateInMemoryDb(dbName);
-        var saved = await verifyCtx.GetDbSet<UserSettingsModel>().FirstOrDefaultAsync(s => s.UserId == userId);
+        var saved = await verifyCtx
+            .GetDbSet<UserSettingsModel>()
+            .FirstOrDefaultAsync(s => s.UserId == userId);
 
+        Assert.NotNull(saved);
         Assert.Equal("Large", saved.FontSize);
     }
 
@@ -78,7 +81,12 @@ public class UserSettingsServiceTests
         var service = new UserSettingsService(mapper, userSettingsRepo);
 
         var userId = Ulid.NewUlid();
-        var entity = new UserSettingsModel { Id = Ulid.NewUlid(), UserId = userId, FontSize = "Small" };
+        var entity = new UserSettingsModel
+        {
+            Id = Ulid.NewUlid(),
+            UserId = userId,
+            FontSize = "Small",
+        };
         context.GetDbSet<UserSettingsModel>().Add(entity);
         await context.SaveChangesAsync();
 

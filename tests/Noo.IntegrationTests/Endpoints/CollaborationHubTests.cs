@@ -113,11 +113,24 @@ public class CollaborationHubTests : IClassFixture<ApiFactory>
         );
     }
 
-    private static TaskCompletionSource<T> Expect<T>(HubConnection connection, string method)
+    private static TaskCompletionSource<T> Expect<T>(
+        HubConnection connection,
+        string method,
+        Func<T, bool>? matching = null
+    )
     {
         var source = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        connection.On<T>(method, value => source.TrySetResult(value));
+        connection.On<T>(
+            method,
+            value =>
+            {
+                if (matching is null || matching(value))
+                {
+                    source.TrySetResult(value);
+                }
+            }
+        );
 
         return source;
     }
@@ -330,14 +343,16 @@ public class CollaborationHubTests : IClassFixture<ApiFactory>
         await boris.InvokeAsync<CollaborationRoomState>("JoinAsync", "work", workId);
         await anna.InvokeAsync<CollaborationLease>("AcquireLeaseAsync", "/title");
 
+        // The broadcast of Anna's claim may still be in flight, so wait for the release itself.
         var released = Expect<CollaborationLease>(
             boris,
-            nameof(ICollaborationHubClient.LeaseChangedAsync)
+            nameof(ICollaborationHubClient.LeaseChangedAsync),
+            lease => lease.Holder is null
         );
 
         await anna.DisposeAsync();
 
-        (await Within(released)).Holder.Should().BeNull();
+        (await Within(released)).Path.Should().Be("/title");
 
         // And the field really is writable again, not merely reported as free.
         await boris.InvokeAsync<long>("PushOpsAsync", new[] { Op("/title", "Борис") });
