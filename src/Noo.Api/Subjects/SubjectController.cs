@@ -27,7 +27,7 @@ public class SubjectController : ApiController
     }
 
     /// <summary>
-    /// Retrieves a list of subjects based on the provided criteria.
+    /// Retrieves a list of subjects based on the provided criteria
     /// </summary>
     [HttpGet]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -46,28 +46,7 @@ public class SubjectController : ApiController
     }
 
     /// <summary>
-    /// Retrieves a subject by its unique identifier.
-    /// </summary>
-    [HttpGet("{subjectId}")]
-    [MapToApiVersion(NooApiVersions.Current)]
-    [Authorize(Policy = SubjectPolicies.CanGetSubject)]
-    [Produces(
-        typeof(ApiResponseDTO<SubjectDTO>),
-        StatusCodes.Status200OK,
-        StatusCodes.Status400BadRequest,
-        StatusCodes.Status401Unauthorized,
-        StatusCodes.Status403Forbidden,
-        StatusCodes.Status404NotFound
-    )]
-    public async Task<IActionResult> GetSubjectByIdAsync([FromRoute] Ulid subjectId)
-    {
-        var subject = await _subjectService.GetSubjectByIdAsync(subjectId);
-
-        return SendResponse<SubjectModel, SubjectDTO>(subject);
-    }
-
-    /// <summary>
-    /// Creates a new subject with the provided details.
+    /// Creates a new subject
     /// </summary>
     [HttpPost]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -87,7 +66,7 @@ public class SubjectController : ApiController
     }
 
     /// <summary>
-    /// Updates an existing subject with the provided details.
+    /// Updates an existing subject
     /// </summary>
     [HttpPatch("{subjectId}")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -111,7 +90,7 @@ public class SubjectController : ApiController
     }
 
     /// <summary>
-    /// Deletes a subject by its unique identifier.
+    /// Deletes a subject
     /// </summary>
     [HttpDelete("{subjectId}")]
     [MapToApiVersion(NooApiVersions.Current)]

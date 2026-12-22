@@ -6,7 +6,7 @@ public record SubjectCreationDTO
 {
     [Required]
     [MinLength(1)]
-    [MaxLength(100)]
+    [MaxLength(63)]
     public string Name { get; set; } = string.Empty;
 
     [Required]

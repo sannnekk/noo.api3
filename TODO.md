@@ -18,7 +18,7 @@
 - [ ] Sessions
 - [x] Snippets
 - [ ] Statistics
-- [ ] Subjects
+- [x] Subjects
 - [ ] Support
 - [x] UserHistory
 - [x] UserSettings
