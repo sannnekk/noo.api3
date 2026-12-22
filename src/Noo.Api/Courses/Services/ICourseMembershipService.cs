@@ -7,12 +7,12 @@ namespace Noo.Api.Courses.Services;
 
 public interface ICourseMembershipService
 {
-    public Task<CourseMembershipModel?> GetMembershipAsync(Ulid courseId, Ulid userId);
-    public Task<CourseMembershipModel?> GetMembershipByIdAsync(Ulid membershipId);
-    public Task<SearchResult<CourseMembershipModel>> GetMembershipsAsync(
+    Task<CourseMembershipModel?> GetMembershipAsync(Ulid courseId, Ulid userId);
+    Task<CourseMembershipModel?> GetMembershipByIdAsync(Ulid membershipId);
+    Task<SearchResult<CourseMembershipModel>> GetMembershipsAsync(
         CourseMembershipFilter filter,
         Ulid? userId = null
     );
-    public Task<Ulid> CreateMembershipAsync(CreateCourseMembershipDTO dto);
-    public Task SoftDeleteMembershipAsync(Ulid membershipId);
+    Task<Ulid> CreateMembershipAsync(CreateCourseMembershipDTO dto);
+    Task SoftDeleteMembershipAsync(Ulid membershipId);
 }

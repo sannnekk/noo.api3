@@ -6,5 +6,5 @@ namespace Noo.Api.Core.System.Realtime.Jobs;
 /// </summary>
 public interface IJobProgressClient
 {
-    public Task JobProgressAsync(JobProgress progress);
+    Task JobProgressAsync(JobProgress progress);
 }

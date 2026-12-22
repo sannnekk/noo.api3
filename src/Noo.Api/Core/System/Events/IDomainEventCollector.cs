@@ -9,16 +9,16 @@ namespace Noo.Api.Core.System.Events;
 /// </summary>
 public interface IDomainEventCollector
 {
-    public void Collect(IDomainEvent @event);
+    void Collect(IDomainEvent @event);
 
     /// <summary>
     /// Hands every buffered event to the queue and clears the buffer.
     /// Call only after the surrounding unit of work has committed successfully.
     /// </summary>
-    public Task FlushAsync(CancellationToken ct = default);
+    Task FlushAsync(CancellationToken ct = default);
 
     /// <summary>
     /// Drops every buffered event. Call when the surrounding unit of work was rolled back.
     /// </summary>
-    public void Discard();
+    void Discard();
 }

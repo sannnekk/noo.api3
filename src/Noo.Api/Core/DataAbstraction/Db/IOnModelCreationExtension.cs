@@ -4,5 +4,5 @@ namespace Noo.Api.Core.DataAbstraction.Db;
 
 public interface IOnModelCreationExtension
 {
-    public void OnModelCreating(ModelBuilder modelBuilder);
+    void OnModelCreating(ModelBuilder modelBuilder);
 }

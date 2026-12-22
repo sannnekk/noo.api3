@@ -8,11 +8,11 @@ namespace Noo.Api.NooTube.Services;
 
 public interface ICommentService
 {
-    public Task<SearchResult<NooTubeVideoCommentModel>> GetAsync(CommentFilter filter);
+    Task<SearchResult<NooTubeVideoCommentModel>> GetAsync(CommentFilter filter);
 
-    public void CreateComment(Ulid videoId, CreateNooTubeVideoCommentDTO comment);
+    void CreateComment(Ulid videoId, CreateNooTubeVideoCommentDTO comment);
 
-    public Task UpdateAsync(Ulid commentId, JsonPatchDocument<UpdateNooTubeVideoCommentDTO> patch);
+    Task UpdateAsync(Ulid commentId, JsonPatchDocument<UpdateNooTubeVideoCommentDTO> patch);
 
-    public Task DeleteCommentAsync(Ulid commentId);
+    Task DeleteCommentAsync(Ulid commentId);
 }

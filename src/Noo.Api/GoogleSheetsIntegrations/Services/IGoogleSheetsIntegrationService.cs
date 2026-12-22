@@ -11,18 +11,18 @@ namespace Noo.Api.GoogleSheetsIntegrations.Services;
 /// </summary>
 public interface IGoogleSheetsIntegrationService
 {
-    public GoogleOAuthUrlDTO CreateOAuthUrl();
+    GoogleOAuthUrlDTO CreateOAuthUrl();
 
-    public Task<SearchResult<GoogleSheetsIntegrationModel>> GetIntegrationsAsync(
+    Task<SearchResult<GoogleSheetsIntegrationModel>> GetIntegrationsAsync(
         GoogleSheetsIntegrationFilter filter
     );
 
-    public Task<Ulid> CreateIntegrationAsync(
+    Task<Ulid> CreateIntegrationAsync(
         CreateGoogleSheetsIntegrationDTO request,
         CancellationToken ct = default
     );
 
-    public Task UpdateIntegrationAsync(
+    Task UpdateIntegrationAsync(
         Ulid integrationId,
         UpdateGoogleSheetsIntegrationDTO request
     );
@@ -31,7 +31,7 @@ public interface IGoogleSheetsIntegrationService
     /// Queues an integration for the dispatcher and returns immediately — an export of this
     /// size cannot run inside a request.
     /// </summary>
-    public Task QueueIntegrationAsync(Ulid integrationId, CancellationToken ct = default);
+    Task QueueIntegrationAsync(Ulid integrationId, CancellationToken ct = default);
 
-    public Task DeleteIntegrationAsync(Ulid integrationId);
+    Task DeleteIntegrationAsync(Ulid integrationId);
 }

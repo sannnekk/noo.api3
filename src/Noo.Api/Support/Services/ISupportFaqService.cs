@@ -8,8 +8,8 @@ namespace Noo.Api.Support.Services;
 
 public interface ISupportFaqService
 {
-    public Ulid CreateItem(CreateSupportFaqItemDTO dto);
-    public Task UpdateItemAsync(Ulid itemId, JsonPatchDocument<UpdateSupportFaqItemDTO> dto);
-    public void DeleteItem(Ulid itemId);
-    public Task<SearchResult<SupportFaqItemModel>> GetItemsAsync(SupportFaqItemFilter filter);
+    Ulid CreateItem(CreateSupportFaqItemDTO dto);
+    Task UpdateItemAsync(Ulid itemId, JsonPatchDocument<UpdateSupportFaqItemDTO> dto);
+    void DeleteItem(Ulid itemId);
+    Task<SearchResult<SupportFaqItemModel>> GetItemsAsync(SupportFaqItemFilter filter);
 }

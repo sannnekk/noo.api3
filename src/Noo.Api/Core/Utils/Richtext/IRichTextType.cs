@@ -25,7 +25,7 @@ namespace Noo.Api.Core.Utils.Richtext;
 )]
 public interface IRichTextType
 {
-    public bool IsEmpty();
+    bool IsEmpty();
 
-    public int Length();
+    int Length();
 }

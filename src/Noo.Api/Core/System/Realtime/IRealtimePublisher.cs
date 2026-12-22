@@ -11,24 +11,24 @@ namespace Noo.Api.Core.System.Realtime;
 public interface IRealtimePublisher<TClient>
     where TClient : class
 {
-    public Task SendToUserAsync(
+    Task SendToUserAsync(
         Ulid userId,
         Func<TClient, Task> send,
         CancellationToken ct = default
     );
 
-    public Task SendToUsersAsync(
+    Task SendToUsersAsync(
         IReadOnlyCollection<Ulid> userIds,
         Func<TClient, Task> send,
         CancellationToken ct = default
     );
 
-    public Task SendToGroupAsync(
+    Task SendToGroupAsync(
         string group,
         Func<TClient, Task> send,
         CancellationToken ct = default
     );
 
 
-    public Task BroadcastAsync(Func<TClient, Task> send, CancellationToken ct = default);
+    Task BroadcastAsync(Func<TClient, Task> send, CancellationToken ct = default);
 }

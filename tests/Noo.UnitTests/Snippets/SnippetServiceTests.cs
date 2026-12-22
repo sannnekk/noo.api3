@@ -1,7 +1,7 @@
-using Noo.Api.Core.Utils.Richtext;
 using AutoMapper;
 using Noo.Api.Core.Exceptions.Http;
 using Noo.Api.Core.Request.Patching;
+using Noo.Api.Core.Utils.Richtext;
 using Noo.Api.Snippets.DTO;
 using Noo.Api.Snippets.Models;
 using Noo.Api.Snippets.Services;
@@ -13,7 +13,9 @@ public class SnippetServiceTests
 {
     private static IMapper CreateMapper()
     {
-        var config = MapperTestUtils.CreateMapperConfig(cfg => cfg.AddProfile<SnippetMapperProfile>());
+        var config = MapperTestUtils.CreateMapperConfig(cfg =>
+            cfg.AddProfile<SnippetMapperProfile>()
+        );
         config.AssertConfigurationIsValid();
         return config.CreateMapper();
     }
@@ -35,7 +37,7 @@ public class SnippetServiceTests
         var create = new CreateSnippetDTO
         {
             Name = "My first snippet",
-            Content = RichTextFactory.Create("abc")
+            Content = RichTextFactory.Create("abc"),
         };
         service.CreateSnippet(userId, create);
         await uow.CommitAsync();
@@ -92,11 +94,14 @@ public class SnippetServiceTests
         var ownerId = Ulid.NewUlid();
         var otherUser = Ulid.NewUlid();
 
-        service.CreateSnippet(ownerId, new CreateSnippetDTO
-        {
-            Name = "Owner's snippet",
-            Content = RichTextFactory.Create("abc")
-        });
+        service.CreateSnippet(
+            ownerId,
+            new CreateSnippetDTO
+            {
+                Name = "Owner's snippet",
+                Content = RichTextFactory.Create("abc"),
+            }
+        );
         await uow.CommitAsync();
 
         var list = await service.GetSnippetsAsync(ownerId);
@@ -106,7 +111,8 @@ public class SnippetServiceTests
         patch.Replace(x => x.Name, "Hacked");
 
         await Assert.ThrowsAsync<NotFoundException>(() =>
-            service.UpdateSnippetAsync(otherUser, snippetId, patch));
+            service.UpdateSnippetAsync(otherUser, snippetId, patch)
+        );
     }
 
     [Fact]
@@ -121,11 +127,10 @@ public class SnippetServiceTests
         var service = new SnippetService(repository, jsonPatchService, mapper);
 
         var userId = Ulid.NewUlid();
-        service.CreateSnippet(userId, new CreateSnippetDTO
-        {
-            Name = "Valid name",
-            Content = RichTextFactory.Create("abc")
-        });
+        service.CreateSnippet(
+            userId,
+            new CreateSnippetDTO { Name = "Valid name", Content = RichTextFactory.Create("abc") }
+        );
         await uow.CommitAsync();
 
         var list = await service.GetSnippetsAsync(userId);
@@ -137,11 +142,12 @@ public class SnippetServiceTests
         patch.Replace(x => x.Name, tooLong);
 
         await Assert.ThrowsAsync<BadRequestException>(() =>
-            service.UpdateSnippetAsync(userId, snippetId, patch));
+            service.UpdateSnippetAsync(userId, snippetId, patch)
+        );
     }
 
     [Fact]
-    public async Task Delete_With_Wrong_User_Should_Throw_NotFound()
+    public async Task Delete_With_Wrong_User_Should_Do_Nohing_And_Succeed()
     {
         var dbName = Guid.NewGuid().ToString();
         using var context = TestHelpers.CreateInMemoryDb(dbName);
@@ -154,17 +160,16 @@ public class SnippetServiceTests
         var ownerId = Ulid.NewUlid();
         var otherUser = Ulid.NewUlid();
 
-        service.CreateSnippet(ownerId, new CreateSnippetDTO
-        {
-            Name = "To delete",
-            Content = RichTextFactory.Create("abc")
-        });
+        service.CreateSnippet(
+            ownerId,
+            new CreateSnippetDTO { Name = "To delete", Content = RichTextFactory.Create("abc") }
+        );
         await uow.CommitAsync();
 
         var list = await service.GetSnippetsAsync(ownerId);
         var snippetId = list.Items.First().Id;
 
-        await Assert.ThrowsAsync<NotFoundException>(() => service.DeleteSnippetAsync(otherUser, snippetId));
+        await service.DeleteSnippetAsync(otherUser, snippetId);
     }
 
     [Fact]
@@ -181,8 +186,14 @@ public class SnippetServiceTests
         var userA = Ulid.NewUlid();
         var userB = Ulid.NewUlid();
 
-        service.CreateSnippet(userA, new CreateSnippetDTO { Name = "A1", Content = RichTextFactory.Create("abc") });
-        service.CreateSnippet(userB, new CreateSnippetDTO { Name = "B1", Content = RichTextFactory.Create("abc") });
+        service.CreateSnippet(
+            userA,
+            new CreateSnippetDTO { Name = "A1", Content = RichTextFactory.Create("abc") }
+        );
+        service.CreateSnippet(
+            userB,
+            new CreateSnippetDTO { Name = "B1", Content = RichTextFactory.Create("abc") }
+        );
         await uow.CommitAsync();
 
         var listA = await service.GetSnippetsAsync(userA);

@@ -4,7 +4,7 @@ namespace Noo.Api.Notifications.WebPush;
 
 public interface IWebPushSender
 {
-    public Task<WebPushSendResult> SendAsync(
+    Task<WebPushSendResult> SendAsync(
         PushSubscriptionModel subscription,
         string payload,
         bool urgent,

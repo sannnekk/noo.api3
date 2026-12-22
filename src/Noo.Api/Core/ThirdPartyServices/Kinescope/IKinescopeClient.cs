@@ -13,7 +13,7 @@ public interface IKinescopeClient
     /// Initializes a resumable (tus) upload and returns the upload endpoint the
     /// client should stream the file to, together with the created video id.
     /// </summary>
-    public Task<CreateUploadResult> CreateUploadAsync(
+    Task<CreateUploadResult> CreateUploadAsync(
         CreateUploadRequest request,
         CancellationToken cancellationToken = default
     );
@@ -21,7 +21,7 @@ public interface IKinescopeClient
     /// <summary>
     /// Fetches a single video by its Kinescope id, or <c>null</c> if it does not exist.
     /// </summary>
-    public Task<KinescopeVideo?> GetVideoAsync(
+    Task<KinescopeVideo?> GetVideoAsync(
         string videoId,
         CancellationToken cancellationToken = default
     );
@@ -29,13 +29,13 @@ public interface IKinescopeClient
     /// <summary>
     /// Permanently deletes a video on Kinescope.
     /// </summary>
-    public Task DeleteVideoAsync(string videoId, CancellationToken cancellationToken = default);
+    Task DeleteVideoAsync(string videoId, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Returns aggregated playback analytics (views, unique viewers, watch time)
     /// for a single video over the given period, or <c>null</c> if the video is unknown.
     /// </summary>
-    public Task<KinescopeAnalyticsOverview?> GetVideoAnalyticsOverviewAsync(
+    Task<KinescopeAnalyticsOverview?> GetVideoAnalyticsOverviewAsync(
         string videoId,
         DateOnly from,
         DateOnly to,

@@ -4,9 +4,9 @@ namespace Noo.Api.Sessions.Services;
 
 public interface IActiveUserService
 {
-    public Task<int> GetActiveCountAsync(UserRoles? role = null);
-    public Task SetUserActiveAsync(Ulid userId, UserRoles role);
-    public Task<bool> IsUserActiveAsync(Ulid userId);
-    public Task<DateTime?> GetLastActiveByUserAsync(Ulid userId);
-    public Task<Dictionary<UserRoles, int>> GetActiveCountByRolesAsync();
+    Task<int> GetActiveCountAsync(UserRoles? role = null);
+    Task SetUserActiveAsync(Ulid userId, UserRoles role);
+    Task<bool> IsUserActiveAsync(Ulid userId);
+    Task<DateTime?> GetLastActiveByUserAsync(Ulid userId);
+    Task<Dictionary<UserRoles, int>> GetActiveCountByRolesAsync();
 }

@@ -7,10 +7,10 @@ namespace Noo.Api.Notifications.Services;
 
 public interface INotificationService
 {
-    public Task CreateNotificationAsync(CreateNotificationDTO options);
-    public Task BulkCreateNotificationsAsync(BulkCreateNotificationsDTO options);
-    public Task DeleteNotificationAsync(Ulid notificationId, Ulid userId);
-    public Task<SearchResult<NotificationModel>> GetNotificationsAsync(Ulid userId, NotificationFilter filter);
-    public Task MarkAsReadAsync(Ulid userId, Ulid notificationId);
-    public Task MarkAllAsReadAsync(Ulid userId);
+    Task CreateNotificationAsync(CreateNotificationDTO options);
+    Task BulkCreateNotificationsAsync(BulkCreateNotificationsDTO options);
+    Task DeleteNotificationAsync(Ulid notificationId, Ulid userId);
+    Task<SearchResult<NotificationModel>> GetNotificationsAsync(Ulid userId, NotificationFilter filter);
+    Task MarkAsReadAsync(Ulid userId, Ulid notificationId);
+    Task MarkAllAsReadAsync(Ulid userId);
 }

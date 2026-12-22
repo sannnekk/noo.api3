@@ -7,7 +7,7 @@ public interface IUsernameGenerator
     /// <summary>
     /// Derives a free username from what the provider told about the account
     /// </summary>
-    public Task<string> GenerateAsync(
+    Task<string> GenerateAsync(
         ExternalUserProfile profile,
         ExternalAuthProviderType provider
     );

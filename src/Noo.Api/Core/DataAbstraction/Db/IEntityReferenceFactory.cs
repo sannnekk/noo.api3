@@ -9,7 +9,7 @@ namespace Noo.Api.Core.DataAbstraction.Db;
 /// </summary>
 public interface IEntityReferenceFactory
 {
-    public TEntity Reference<TEntity>(Ulid id) where TEntity : BaseModel, new();
+    TEntity Reference<TEntity>(Ulid id) where TEntity : BaseModel, new();
 
-    public ICollection<TEntity> References<TEntity>(IEnumerable<Ulid>? ids) where TEntity : BaseModel, new();
+    ICollection<TEntity> References<TEntity>(IEnumerable<Ulid>? ids) where TEntity : BaseModel, new();
 }

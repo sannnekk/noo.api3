@@ -8,11 +8,11 @@ namespace Noo.Api.AssignedWorks.Services;
 /// </summary>
 public interface IAssignedWorkLifecycleService
 {
-    public Task MarkAsSolvedAsync(Ulid assignedWorkId);
-    public Task MarkAsCheckedAsync(Ulid assignedWorkId);
-    public Task ReturnToSolveAsync(Ulid assignedWorkId);
-    public Task ReturnToCheckAsync(Ulid assignedWorkId);
-    public Task ShiftDeadlineAsync(
+    Task MarkAsSolvedAsync(Ulid assignedWorkId);
+    Task MarkAsCheckedAsync(Ulid assignedWorkId);
+    Task ReturnToSolveAsync(Ulid assignedWorkId);
+    Task ReturnToCheckAsync(Ulid assignedWorkId);
+    Task ShiftDeadlineAsync(
         Ulid assignedWorkId,
         ShiftAssignedWorkDeadlineOptionsDTO options
     );

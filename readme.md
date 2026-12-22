@@ -293,7 +293,7 @@ belongs to the module that owns it (`Notifications/Realtime/NotificationHub.cs`)
    ```csharp
    public interface ICourseHubClient
    {
-       public Task MaterialChangedAsync(CourseMaterialDTO material);
+       Task MaterialChangedAsync(CourseMaterialDTO material);
    }
    ```
 

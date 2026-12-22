@@ -2,7 +2,7 @@ namespace Noo.Api.Core.System.Scheduling;
 
 public interface IScheduledJob
 {
-    public TimeSpan Interval { get; }
+    TimeSpan Interval { get; }
 
-    public Task RunAsync(CancellationToken cancellationToken);
+    Task RunAsync(CancellationToken cancellationToken);
 }

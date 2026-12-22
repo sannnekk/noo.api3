@@ -5,5 +5,5 @@ namespace Noo.Api.NooTube.Services;
 
 public interface IVideoFavouriteRepository : IRepository<NooTubeVideoFavouriteModel>
 {
-    public Task<NooTubeVideoFavouriteModel?> GetAsync(Ulid videoId, Ulid userId);
+    Task<NooTubeVideoFavouriteModel?> GetAsync(Ulid videoId, Ulid userId);
 }

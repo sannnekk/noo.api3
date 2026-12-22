@@ -5,5 +5,5 @@ namespace Noo.Api.UserSettings.Services;
 
 public interface IUserSettingsRepository : IRepository<UserSettingsModel>
 {
-    public Task<UserSettingsModel> GetOrCreateAsync(Ulid userId);
+    Task<UserSettingsModel> GetOrCreateAsync(Ulid userId);
 }

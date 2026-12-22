@@ -6,7 +6,7 @@ namespace Noo.Api.AssignedWorks.Services;
 
 public interface IAssignedWorkUserHistoryRecorder
 {
-    public Task RecordAsync(Ulid assignedWorkId, Ulid? actorId, UserHistoryType type);
+    Task RecordAsync(Ulid assignedWorkId, Ulid? actorId, UserHistoryType type);
 }
 
 [RegisterScoped(typeof(IAssignedWorkUserHistoryRecorder))]

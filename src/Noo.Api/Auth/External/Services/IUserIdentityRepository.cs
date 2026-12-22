@@ -6,12 +6,12 @@ namespace Noo.Api.Auth.External.Services;
 
 public interface IUserIdentityRepository : IRepository<UserIdentityModel>
 {
-    public Task<UserIdentityModel?> GetByProviderAndSubjectAsync(
+    Task<UserIdentityModel?> GetByProviderAndSubjectAsync(
         ExternalAuthProviderType provider,
         string subjectId
     );
 
-    public Task<IReadOnlyList<UserIdentityModel>> GetByUserAsync(Ulid userId);
+    Task<IReadOnlyList<UserIdentityModel>> GetByUserAsync(Ulid userId);
 
-    public Task<int> CountByUserAsync(Ulid userId);
+    Task<int> CountByUserAsync(Ulid userId);
 }

@@ -12,7 +12,7 @@ public interface IJsonPatchUpdateService
     /// so callers that need the post-patch state (e.g. to resolve relation ids)
     /// can use it without duplicating the patch flow.
     /// </summary>
-    public TUpdateDto ApplyPatch<TEntity, TUpdateDto>(
+    TUpdateDto ApplyPatch<TEntity, TUpdateDto>(
         TEntity entity,
         JsonPatchDocument<TUpdateDto> patchDocument
     ) where TEntity : class where TUpdateDto : class;

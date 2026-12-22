@@ -7,14 +7,14 @@ namespace Noo.Api.Platform.Services;
 
 public interface IPlatformService
 {
-    public string GetPlatformVersion();
+    string GetPlatformVersion();
 
-    public SearchResult<ChangeLogDTO> GetChangelog();
+    SearchResult<ChangeLogDTO> GetChangelog();
 
     /// <summary>
     /// Never null: with no row saved, returns the default one
     /// </summary>
-    public Task<PlatformSettingsModel> GetSettingsAsync();
+    Task<PlatformSettingsModel> GetSettingsAsync();
 
-    public Task UpdateSettingsAsync(JsonPatchDocument<UpdatePlatformSettingsDTO> dto);
+    Task UpdateSettingsAsync(JsonPatchDocument<UpdatePlatformSettingsDTO> dto);
 }

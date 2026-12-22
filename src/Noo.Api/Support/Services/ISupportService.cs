@@ -8,9 +8,9 @@ namespace Noo.Api.Support.Services;
 
 public interface ISupportService
 {
-    public Ulid CreateArticle(CreateSupportArticleDTO dto);
-    public Task UpdateArticleAsync(Ulid articleId, JsonPatchDocument<UpdateSupportArticleDTO> dto);
-    public void DeleteArticle(Ulid articleId);
-    public Task<SupportArticleModel?> GetArticleAsync(string articleSlug);
-    public Task<SearchResult<SupportArticleModel>> GetArticlesAsync(SupportArticleFilter filter);
+    Ulid CreateArticle(CreateSupportArticleDTO dto);
+    Task UpdateArticleAsync(Ulid articleId, JsonPatchDocument<UpdateSupportArticleDTO> dto);
+    void DeleteArticle(Ulid articleId);
+    Task<SupportArticleModel?> GetArticleAsync(string articleSlug);
+    Task<SearchResult<SupportArticleModel>> GetArticlesAsync(SupportArticleFilter filter);
 }

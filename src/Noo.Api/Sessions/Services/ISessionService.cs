@@ -4,11 +4,11 @@ namespace Noo.Api.Sessions.Services;
 
 public interface ISessionService
 {
-    public Task<IEnumerable<SessionModel>> GetSessionsAsync(Ulid userId);
-    public Task<Ulid> CreateSessionIfNotExistsAsync(HttpContext context, Ulid userId);
-    public Task<bool> SessionExistsAsync(Ulid sessionId, Ulid userId);
-    public Task DeleteAllSessionsAsync(Ulid userId);
-    public Task DeleteSessionAsync(Ulid sessionId, Ulid userId);
-    public Task DeleteCurrentSessionAsync(Ulid sessionId, Ulid userId);
-    public Task DeleteSessionByIdAsync(Ulid sessionId);
+    Task<IEnumerable<SessionModel>> GetSessionsAsync(Ulid userId);
+    Task<Ulid> CreateSessionIfNotExistsAsync(HttpContext context, Ulid userId);
+    Task<bool> SessionExistsAsync(Ulid sessionId, Ulid userId);
+    Task DeleteAllSessionsAsync(Ulid userId);
+    Task DeleteSessionAsync(Ulid sessionId, Ulid userId);
+    Task DeleteCurrentSessionAsync(Ulid sessionId, Ulid userId);
+    Task DeleteSessionByIdAsync(Ulid sessionId);
 }

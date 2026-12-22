@@ -6,7 +6,7 @@ namespace Noo.Api.AssignedWorks.Services;
 
 public interface IAssignedWorkHistoryService
 {
-    public Task<SearchResult<AssignedWorkHistoryModel>> GetHistoryAsync(
+    Task<SearchResult<AssignedWorkHistoryModel>> GetHistoryAsync(
         Ulid assignedWorkId,
         AssignedWorkHistoryFilter filter
     );

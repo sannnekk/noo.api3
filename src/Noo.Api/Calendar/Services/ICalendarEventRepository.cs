@@ -5,5 +5,5 @@ namespace Noo.Api.Calendar.Services;
 
 public interface ICalendarEventRepository : IRepository<CalendarEventModel>
 {
-    public Task<CalendarEventModel?> GetEventAsync(Ulid userId, Ulid eventId);
+    Task<CalendarEventModel?> GetEventAsync(Ulid userId, Ulid eventId);
 }

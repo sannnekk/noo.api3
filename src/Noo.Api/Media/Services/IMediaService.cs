@@ -11,7 +11,7 @@ public interface IMediaService
     /// file to <see cref="UploadTicket.Upload"/>.Url and include all returned
     /// headers verbatim, then call <see cref="CompleteUploadAsync"/>.
     /// </summary>
-    public Task<UploadTicket> RequestUploadAsync(
+    Task<UploadTicket> RequestUploadAsync(
         MediaCategory category,
         string fileName,
         string contentType,
@@ -22,7 +22,7 @@ public interface IMediaService
     /// Confirms an upload finished and persists the final size + ETag.
     /// Owner-only (admins also).
     /// </summary>
-    public Task<MediaModel> CompleteUploadAsync(
+    Task<MediaModel> CompleteUploadAsync(
         Ulid mediaId,
         long size,
         string? etag = null,
@@ -32,18 +32,18 @@ public interface IMediaService
     /// Returns the media record after running every access rule registered for its
     /// category. Not a download: nothing is presigned here and no event is raised.
     /// </summary>
-    public Task<MediaModel> GetByIdAsync(Ulid mediaId, CancellationToken cancellationToken = default);
+    Task<MediaModel> GetByIdAsync(Ulid mediaId, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Issues a presigned GET URL after running every access rule registered for
     /// the media's category.
     /// </summary>
-    public Task<string> GetDownloadUrlAsync(Ulid mediaId, CancellationToken cancellationToken = default);
+    Task<string> GetDownloadUrlAsync(Ulid mediaId, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Removes the object from S3 and the DB record. Owner-only (admins also).
     /// </summary>
-    public Task DeleteAsync(Ulid mediaId, CancellationToken cancellationToken = default);
+    Task DeleteAsync(Ulid mediaId, CancellationToken cancellationToken = default);
 }
 
 public sealed record UploadTicket(Ulid MediaId, S3PresignedUpload Upload);

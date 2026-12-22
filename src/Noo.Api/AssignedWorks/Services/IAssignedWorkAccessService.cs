@@ -9,9 +9,9 @@ namespace Noo.Api.AssignedWorks.Services;
 /// </summary>
 public interface IAssignedWorkAccessService
 {
-    public bool CanRead(AssignedWorkModel assignedWork);
-    public bool CanDelete(AssignedWorkModel assignedWork);
-    public bool CanArchive(AssignedWorkModel assignedWork);
-    public bool CanAssignMainMentor(AssignedWorkModel assignedWork);
-    public bool CanAssignHelperMentor(AssignedWorkModel assignedWork);
+    bool CanRead(AssignedWorkModel assignedWork);
+    bool CanDelete(AssignedWorkModel assignedWork);
+    bool CanArchive(AssignedWorkModel assignedWork);
+    bool CanAssignMainMentor(AssignedWorkModel assignedWork);
+    bool CanAssignHelperMentor(AssignedWorkModel assignedWork);
 }

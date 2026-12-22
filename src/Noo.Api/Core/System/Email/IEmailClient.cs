@@ -2,7 +2,7 @@ namespace Noo.Api.Core.System.Email;
 
 public interface IEmailClient : IDisposable
 {
-    public Task SendHtmlEmailAsync(
+    Task SendHtmlEmailAsync(
         string? fromEmail,
         string? fromName,
         string toEmail,

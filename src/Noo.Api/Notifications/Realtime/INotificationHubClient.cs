@@ -8,5 +8,5 @@ namespace Noo.Api.Notifications.Realtime;
 /// </summary>
 public interface INotificationHubClient
 {
-    public Task NotificationCreatedAsync(NotificationDTO notification);
+    Task NotificationCreatedAsync(NotificationDTO notification);
 }

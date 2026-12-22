@@ -9,5 +9,5 @@ public interface IMediaAccessEvaluator
     /// or <see cref="Core.Exceptions.Http.ForbiddenException"/> if any registered rule for this
     /// media's category denies the request.
     /// </summary>
-    public Task EnsureCanAccessAsync(MediaModel media, CancellationToken cancellationToken = default);
+    Task EnsureCanAccessAsync(MediaModel media, CancellationToken cancellationToken = default);
 }

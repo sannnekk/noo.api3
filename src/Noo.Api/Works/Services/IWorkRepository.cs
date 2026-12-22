@@ -6,13 +6,13 @@ namespace Noo.Api.Works.Services;
 
 public interface IWorkRepository : IRepository<WorkModel>
 {
-    public Task<WorkModel?> GetWithTasksAsync(Ulid id);
+    Task<WorkModel?> GetWithTasksAsync(Ulid id);
 
-    public Task<int> CountSolvedAsync(Ulid id);
+    Task<int> CountSolvedAsync(Ulid id);
 
-    public Task<List<int>> GetScoresAsync(Ulid id);
+    Task<List<int>> GetScoresAsync(Ulid id);
 
-    public Task<IReadOnlyList<TaskSummary>> GetTaskSummariesAsync(Ulid id);
+    Task<IReadOnlyList<TaskSummary>> GetTaskSummariesAsync(Ulid id);
 
-    public Task<IEnumerable<WorkRelation>> GetWorkRelationsAsync(Ulid workId);
+    Task<IEnumerable<WorkRelation>> GetWorkRelationsAsync(Ulid workId);
 }

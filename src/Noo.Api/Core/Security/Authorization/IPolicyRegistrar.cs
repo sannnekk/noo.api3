@@ -4,5 +4,5 @@ namespace Noo.Api.Core.Security.Authorization;
 
 public interface IPolicyRegistrar
 {
-    public void RegisterPolicies(AuthorizationOptions options);
+    void RegisterPolicies(AuthorizationOptions options);
 }

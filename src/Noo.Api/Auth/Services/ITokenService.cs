@@ -4,9 +4,9 @@ namespace Noo.Api.Auth.Services;
 
 public interface ITokenService
 {
-    public (string, DateTime) GenerateAccessToken(AccessTokenPayload payload);
+    (string, DateTime) GenerateAccessToken(AccessTokenPayload payload);
 
-    public TokenModel CreateToken(Ulid userId, TokenType type, string? payload = null);
+    TokenModel CreateToken(Ulid userId, TokenType type, string? payload = null);
 
     /// <summary>
     /// Validates the token
@@ -14,7 +14,7 @@ public interface ITokenService
     /// <returns>
     /// (UserId?, TokenType?, TokenPayload?)
     /// </returns>
-    public Task<(Ulid?, TokenType?, string?)> ValidateTokenAsync(string token);
+    Task<(Ulid?, TokenType?, string?)> ValidateTokenAsync(string token);
 
-    public void DeleteTokens(Ulid id, TokenType tokenType);
+    void DeleteTokens(Ulid id, TokenType tokenType);
 }

@@ -12,28 +12,28 @@ public interface ICollaborationHubClient
     /// full list is idempotent — a client that missed one message is not left believing someone
     /// is still in the document.
     /// </summary>
-    public Task PresenceChangedAsync(CollaborationMember[] members);
+    Task PresenceChangedAsync(CollaborationMember[] members);
 
-    public Task LeaseChangedAsync(CollaborationLease lease);
+    Task LeaseChangedAsync(CollaborationLease lease);
 
     /// <summary>
     /// Operations someone else committed, numbered from <paramref name="fromSeq"/>. A client that
     /// sees a gap knows it missed something and refetches rather than applying out of order.
     /// </summary>
-    public Task OpsAppliedAsync(long fromSeq, CollaborationOp[] ops);
+    Task OpsAppliedAsync(long fromSeq, CollaborationOp[] ops);
 
     /// <summary>
     /// Carries no entity: media URLs pushed over a hub would ship unsigned, and everyone has to
     /// re-read anyway to pick up what the server settled (task numbering, the total score).
     /// </summary>
-    public Task DocumentSavedAsync(CollaborationSaved saved);
+    Task DocumentSavedAsync(CollaborationSaved saved);
 
     /// <summary>
     /// Sent when a client's own view of the draft cannot be trusted to catch up incrementally —
     /// after compaction, or after a gap. The client refetches the room state.
     /// </summary>
-    public Task ResyncRequiredAsync(string reason);
+    Task ResyncRequiredAsync(string reason);
 
     /// <summary>Relays an opaque CRDT frame from another editor in the same scope.</summary>
-    public Task YjsFrameAsync(CollaborationFrame frame);
+    Task YjsFrameAsync(CollaborationFrame frame);
 }

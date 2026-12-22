@@ -7,14 +7,14 @@ namespace Noo.Api.UserHistory.Services;
 
 public interface IUserHistoryService
 {
-    public void Record(
+    void Record(
         Ulid subjectUserId,
         Ulid? actorUserId,
         UserHistoryType type,
         Dictionary<string, string>? payload = null
     );
 
-    public Task<SearchResult<UserHistoryModel>> GetHistoryAsync(
+    Task<SearchResult<UserHistoryModel>> GetHistoryAsync(
         Ulid userId,
         UserHistoryPerspective perspective,
         UserHistoryFilter filter

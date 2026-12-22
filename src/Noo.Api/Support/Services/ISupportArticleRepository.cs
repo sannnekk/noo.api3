@@ -5,5 +5,5 @@ namespace Noo.Api.Support.Services;
 
 public interface ISupportArticleRepository : IRepository<SupportArticleModel>
 {
-    public Task<SupportArticleModel?> GetBySlugAsync(string slug);
+    Task<SupportArticleModel?> GetBySlugAsync(string slug);
 }

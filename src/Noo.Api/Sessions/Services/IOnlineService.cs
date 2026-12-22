@@ -5,12 +5,12 @@ namespace Noo.Api.Sessions.Services;
 
 public interface IOnlineService
 {
-    public Task<int> GetOnlineCountAsync(UserRoles? role = null);
-    public Task<Dictionary<UserRoles, int>> GetOnlineCountByRolesAsync();
-    public Task<DateTime?> GetLastOnlineBySessionAsync(Ulid sessionId);
-    public Task<DateTime?> GetLastOnlineByUserAsync(Ulid userId);
-    public Task SetSessionOnlineAsync(Ulid sessionId);
-    public Task SetUserOnlineAsync(Ulid userId, UserRoles role);
-    public Task<bool> IsUserOnlineAsync(Ulid userId);
-    public Task<OnlineInfoDTO> GetOnlineInfoAsync(Ulid userId);
+    Task<int> GetOnlineCountAsync(UserRoles? role = null);
+    Task<Dictionary<UserRoles, int>> GetOnlineCountByRolesAsync();
+    Task<DateTime?> GetLastOnlineBySessionAsync(Ulid sessionId);
+    Task<DateTime?> GetLastOnlineByUserAsync(Ulid userId);
+    Task SetSessionOnlineAsync(Ulid sessionId);
+    Task SetUserOnlineAsync(Ulid userId, UserRoles role);
+    Task<bool> IsUserOnlineAsync(Ulid userId);
+    Task<OnlineInfoDTO> GetOnlineInfoAsync(Ulid userId);
 }

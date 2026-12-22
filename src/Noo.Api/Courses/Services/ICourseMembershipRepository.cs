@@ -6,8 +6,8 @@ namespace Noo.Api.Courses.Services;
 
 public interface ICourseMembershipRepository : IRepository<CourseMembershipModel>
 {
-    public Task<CourseMembershipModel?> GetMembershipAsync(Ulid courseId, Ulid userId);
-    public Task<IEnumerable<UserModel>> GetUsersByCourseIdAsync(Ulid courseId);
+    Task<CourseMembershipModel?> GetMembershipAsync(Ulid courseId, Ulid userId);
+    Task<IEnumerable<UserModel>> GetUsersByCourseIdAsync(Ulid courseId);
 }
 
 

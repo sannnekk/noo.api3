@@ -8,10 +8,10 @@ namespace Noo.Api.AssignedWorks.Services;
 /// </summary>
 public interface IAssignedWorkTaskService
 {
-    public Task<AssignedWorkTaskAnswerKeyDTO> GetAnswerKeyAsync(
+    Task<AssignedWorkTaskAnswerKeyDTO> GetAnswerKeyAsync(
         Ulid assignedWorkId,
         Ulid taskId
     );
 
-    public Task<AssignedWorkTaskCheckDTO> CheckAsync(Ulid assignedWorkId, Ulid taskId);
+    Task<AssignedWorkTaskCheckDTO> CheckAsync(Ulid assignedWorkId, Ulid taskId);
 }

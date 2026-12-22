@@ -5,23 +5,23 @@ namespace Noo.Api.Auth.Services;
 
 public interface IAuthService
 {
-    public Task<AuthTokensResult> LoginAsync(LoginDTO request);
+    Task<AuthTokensResult> LoginAsync(LoginDTO request);
 
     /// <summary>
     /// Opens a session for a user the caller has already authenticated. Enforces only
     /// the block check that applies to every login path.
     /// </summary>
-    public Task<AuthTokensResult> IssueSessionAsync(UserModel user);
+    Task<AuthTokensResult> IssueSessionAsync(UserModel user);
 
-    public Task<RefreshResult> RefreshAsync(string? rawRefreshToken);
+    Task<RefreshResult> RefreshAsync(string? rawRefreshToken);
 
-    public Task RegisterAsync(RegisterDTO request);
+    Task RegisterAsync(RegisterDTO request);
 
-    public Task RequestPasswordResetAsync(string email);
+    Task RequestPasswordResetAsync(string email);
 
-    public Task ConfirmPasswordResetAsync(string token, string newPassword);
+    Task ConfirmPasswordResetAsync(string token, string newPassword);
 
-    public Task ConfirmEmailAsync(string token);
+    Task ConfirmEmailAsync(string token);
 
-    public Task<bool> IsUsernameFreeAsync(string username);
+    Task<bool> IsUsernameFreeAsync(string username);
 }

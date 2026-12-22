@@ -6,7 +6,7 @@ namespace Noo.Api.Courses.Services;
 
 public interface ICourseContentRepository : IRepository<CourseMaterialContentModel>
 {
-    public Task<CourseMaterialContentModel?> GetAsync(Ulid contentId);
+    Task<CourseMaterialContentModel?> GetAsync(Ulid contentId);
 
     /// <summary>
     /// One of a course's materials, with whatever content it has, tracked for update. Null when
@@ -17,7 +17,7 @@ public interface ICourseContentRepository : IRepository<CourseMaterialContentMod
     /// has an id long before its content exists: the content is created the first time somebody
     /// types into it, and until then there is no content id to name.
     /// </summary>
-    public Task<CourseMaterialModel?> GetMaterialWithContentForUpdateAsync(
+    Task<CourseMaterialModel?> GetMaterialWithContentForUpdateAsync(
         Ulid courseId,
         Ulid materialId
     );
@@ -25,16 +25,16 @@ public interface ICourseContentRepository : IRepository<CourseMaterialContentMod
     /// <summary>
     /// Resolves the course a material content belongs to, or null when the id names no content.
     /// </summary>
-    public Task<Ulid?> GetCourseIdByContentIdAsync(Ulid contentId);
+    Task<Ulid?> GetCourseIdByContentIdAsync(Ulid contentId);
 
     /// <summary>
     /// Resolves the material a piece of media is attached to, or null when it is attached to none.
     /// </summary>
-    public Task<Ulid?> GetMaterialIdByMediaIdAsync(Ulid mediaId);
+    Task<Ulid?> GetMaterialIdByMediaIdAsync(Ulid mediaId);
 
     /// <summary>
     /// The files attached to a material's content. Null when no such material exists, which is
     /// what separates a missing material from one that simply has no files.
     /// </summary>
-    public Task<IReadOnlyList<MediaModel>?> GetMaterialMediaAsync(Ulid materialId);
+    Task<IReadOnlyList<MediaModel>?> GetMaterialMediaAsync(Ulid materialId);
 }

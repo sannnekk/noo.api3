@@ -6,5 +6,5 @@ namespace Noo.Api.Core.System.Realtime.Ping;
 /// </summary>
 public interface IRealtimePingClient
 {
-    public Task PongAsync(RealtimePong pong);
+    Task PongAsync(RealtimePong pong);
 }

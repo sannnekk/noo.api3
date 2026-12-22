@@ -5,5 +5,5 @@ namespace Noo.Api.Courses.Services;
 
 public interface ICourseMaterialReactionRepository : IRepository<CourseMaterialReactionModel>
 {
-    public Task<CourseMaterialReactionModel?> GetAsync(Ulid materialId, Ulid userId);
+    Task<CourseMaterialReactionModel?> GetAsync(Ulid materialId, Ulid userId);
 }

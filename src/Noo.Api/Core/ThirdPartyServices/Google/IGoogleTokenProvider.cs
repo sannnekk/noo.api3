@@ -9,5 +9,5 @@ public interface IGoogleTokenProvider
     /// <exception cref="GoogleAuthRevokedException">
     /// The stored refresh token is no longer accepted by Google.
     /// </exception>
-    public Task<GoogleAuth> GetAuthAsync(GoogleAuthData authData, CancellationToken ct = default);
+    Task<GoogleAuth> GetAuthAsync(GoogleAuthData authData, CancellationToken ct = default);
 }

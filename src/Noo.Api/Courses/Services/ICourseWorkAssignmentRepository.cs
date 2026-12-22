@@ -5,5 +5,5 @@ namespace Noo.Api.Courses.Services;
 
 public interface ICourseWorkAssignmentRepository : IRepository<CourseWorkAssignmentModel>
 {
-    public Task<CourseWorkAssignmentModel> GetWithWorkAsync(Ulid workAssignmentId);
+    Task<CourseWorkAssignmentModel> GetWithWorkAsync(Ulid workAssignmentId);
 }

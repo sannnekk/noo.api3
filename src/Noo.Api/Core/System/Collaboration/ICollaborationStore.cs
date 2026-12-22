@@ -19,13 +19,13 @@ public interface ICollaborationStore
     /// Also prunes members whose heartbeat lapsed — an instance that died holding connections
     /// leaves entries no disconnect will ever clear, and a join is the natural moment to notice.
     /// </summary>
-    public Task<CollaborationRoomState?> TryJoinAsync(
+    Task<CollaborationRoomState?> TryJoinAsync(
         CollaborationRoom room,
         CollaborationMember member
     );
 
     /// <summary>Removes a member and every lease it held. Returns the paths that were freed.</summary>
-    public Task<IReadOnlyList<string>> LeaveAsync(
+    Task<IReadOnlyList<string>> LeaveAsync(
         CollaborationRoom room,
         string connectionId
     );
@@ -34,16 +34,16 @@ public interface ICollaborationStore
     /// Keeps a member and its leases alive. Returns false when the member was already pruned, so
     /// the caller can rejoin rather than heartbeat into nothing.
     /// </summary>
-    public Task<bool> HeartbeatAsync(
+    Task<bool> HeartbeatAsync(
         CollaborationRoom room,
         string connectionId
     );
 
-    public Task<IReadOnlyList<CollaborationMember>> GetMembersAsync(
+    Task<IReadOnlyList<CollaborationMember>> GetMembersAsync(
         CollaborationRoom room
     );
 
-    public Task SetScopeAsync(
+    Task SetScopeAsync(
         CollaborationRoom room,
         string connectionId,
         string? scope
@@ -53,20 +53,20 @@ public interface ICollaborationStore
     /// Claims a field for one connection, or returns the lease that already stands. Never steals:
     /// the only ways a lease changes hands are release, disconnect and expiry.
     /// </summary>
-    public Task<CollaborationLease> AcquireLeaseAsync(
+    Task<CollaborationLease> AcquireLeaseAsync(
         CollaborationRoom room,
         string path,
         string connectionId
     );
 
     /// <summary>Releases a lease, but only if this connection still holds it.</summary>
-    public Task<bool> ReleaseLeaseAsync(
+    Task<bool> ReleaseLeaseAsync(
         CollaborationRoom room,
         string path,
         string connectionId
     );
 
-    public Task<IReadOnlyList<CollaborationLease>> GetLeasesAsync(
+    Task<IReadOnlyList<CollaborationLease>> GetLeasesAsync(
         CollaborationRoom room
     );
 
@@ -76,19 +76,19 @@ public interface ICollaborationStore
     /// being polite, not authoritative — and covering the whole subtree because removing a task
     /// is a write to every field somebody might be holding inside it.
     /// </summary>
-    public Task<bool> MayWriteAsync(
+    Task<bool> MayWriteAsync(
         CollaborationRoom room,
         string path,
         string connectionId
     );
 
     /// <summary>Appends to the draft. Returns the sequence number of the last operation added.</summary>
-    public Task<long> AppendOpsAsync(
+    Task<long> AppendOpsAsync(
         CollaborationRoom room,
         IReadOnlyList<CollaborationOp> ops
     );
 
-    public Task<CollaborationOpLog> GetOpsAsync(
+    Task<CollaborationOpLog> GetOpsAsync(
         CollaborationRoom room
     );
 
@@ -97,7 +97,7 @@ public interface ICollaborationStore
     /// Used to collapse a long session into a single whole-document operation; sequence numbers
     /// carry on from where they were rather than restarting.
     /// </summary>
-    public Task<bool> TryCompactOpsAsync(
+    Task<bool> TryCompactOpsAsync(
         CollaborationRoom room,
         long expectedSeq,
         IReadOnlyList<CollaborationOp> ops
@@ -111,7 +111,7 @@ public interface ICollaborationStore
     /// Clearing the whole draft instead would throw away the edits someone made during the
     /// seconds the save spent in MySQL, and they would be gone with no sign that they existed.
     /// </summary>
-    public Task<bool> TryTrimDraftAsync(
+    Task<bool> TryTrimDraftAsync(
         CollaborationRoom room,
         long throughSeq
     );
@@ -120,14 +120,14 @@ public interface ICollaborationStore
     /// Throws the whole draft away unconditionally. This is the discard
     /// path; a save uses <see cref="TryTrimDraftAsync"/> so it drops only what it saved.
     /// </summary>
-    public Task ClearDraftAsync(CollaborationRoom room);
+    Task ClearDraftAsync(CollaborationRoom room);
 
 
     /// <summary>
     /// Adds a connection to a CRDT scope and says whether it is the one that must seed the
     /// document. Exactly one member of an empty scope is told yes.
     /// </summary>
-    public Task<CollaborationScopeState> JoinScopeAsync(
+    Task<CollaborationScopeState> JoinScopeAsync(
         CollaborationRoom room,
         string scope,
         string connectionId
@@ -137,7 +137,7 @@ public interface ICollaborationStore
     /// Leaves a CRDT scope, clearing the seed claim when the last member goes so the next arrival
     /// starts the document again from what was saved.
     /// </summary>
-    public Task LeaveScopeAsync(
+    Task LeaveScopeAsync(
         CollaborationRoom room,
         string scope,
         string connectionId

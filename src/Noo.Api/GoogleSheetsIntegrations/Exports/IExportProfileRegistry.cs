@@ -10,5 +10,5 @@ public interface IExportProfileRegistry
     /// <exception cref="Noo.Api.GoogleSheetsIntegrations.Exceptions.UnknownExportTypeException">
     /// No profile is registered for the given type.
     /// </exception>
-    public IExportProfile Get(GoogleSheetsIntegrationType type);
+    IExportProfile Get(GoogleSheetsIntegrationType type);
 }

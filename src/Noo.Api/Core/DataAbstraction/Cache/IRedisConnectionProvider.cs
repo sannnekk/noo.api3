@@ -5,5 +5,5 @@ namespace Noo.Api.Core.DataAbstraction.Cache;
 
 public interface IRedisConnectionProvider : IDisposable
 {
-    public bool TryGetConnection(out IConnectionMultiplexer connection);
+    bool TryGetConnection(out IConnectionMultiplexer connection);
 }

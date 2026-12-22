@@ -12,26 +12,26 @@ namespace Noo.Api.Auth.External.Providers;
 /// </remarks>
 public interface IExternalAuthProvider
 {
-    public ExternalAuthProviderType Type { get; }
+    ExternalAuthProviderType Type { get; }
 
-    public string DisplayName { get; }
+    string DisplayName { get; }
 
     /// <summary>
     /// False when the provider has no credentials configured in this environment
     /// </summary>
-    public bool IsEnabled { get; }
+    bool IsEnabled { get; }
 
     /// <summary>
     /// Whether an email this provider reports is good enough to auto-link an account
     /// </summary>
-    public bool EmailIsTrusted { get; }
+    bool EmailIsTrusted { get; }
 
-    public string BuildAuthorizationUrl(ExternalAuthChallenge challenge, string codeChallenge);
+    string BuildAuthorizationUrl(ExternalAuthChallenge challenge, string codeChallenge);
 
     /// <summary>
     /// Exchanges the callback for a profile
     /// </summary>
-    public Task<ExternalUserProfile> ResolveProfileAsync(
+    Task<ExternalUserProfile> ResolveProfileAsync(
         ExternalAuthCallback callback,
         ExternalAuthChallenge challenge,
         CancellationToken ct = default

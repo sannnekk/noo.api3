@@ -7,21 +7,21 @@ namespace Noo.Api.Core.Storage;
 /// </summary>
 public interface IS3Storage
 {
-    public Task<S3PresignedUpload> CreatePresignedUploadAsync(
+    Task<S3PresignedUpload> CreatePresignedUploadAsync(
         string key,
         string contentType,
         IReadOnlyDictionary<string, string>? tags = null,
         TimeSpan? expiration = null,
         CancellationToken cancellationToken = default);
 
-    public Task<string> CreatePresignedDownloadAsync(
+    Task<string> CreatePresignedDownloadAsync(
         string key,
         TimeSpan? expiration = null,
         CancellationToken cancellationToken = default);
 
-    public Task DeleteAsync(string key, CancellationToken cancellationToken = default);
+    Task DeleteAsync(string key, CancellationToken cancellationToken = default);
 
-    public Task<bool> ExistsAsync(string key, CancellationToken cancellationToken = default);
+    Task<bool> ExistsAsync(string key, CancellationToken cancellationToken = default);
 
-    public Task<S3ObjectMetadata?> GetMetadataAsync(string key, CancellationToken cancellationToken = default);
+    Task<S3ObjectMetadata?> GetMetadataAsync(string key, CancellationToken cancellationToken = default);
 }

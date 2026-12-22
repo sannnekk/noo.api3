@@ -9,12 +9,12 @@ public interface IMediaDownloadService
     /// <summary>
     /// Records one download
     /// </summary>
-    public void Record(Ulid mediaId, Ulid userId, Ulid? courseMaterialId);
+    void Record(Ulid mediaId, Ulid userId, Ulid? courseMaterialId);
 
     /// <summary>
     /// Download totals for every file attached to a material, files nobody downloaded included
     /// </summary>
-    public Task<IEnumerable<MaterialFileDownloadSummaryDTO>> GetMaterialSummaryAsync(
+    Task<IEnumerable<MaterialFileDownloadSummaryDTO>> GetMaterialSummaryAsync(
         Ulid materialId,
         CancellationToken cancellationToken = default
     );
@@ -22,7 +22,7 @@ public interface IMediaDownloadService
     /// <summary>
     /// Who downloaded the material's files, how often, and when they last did
     /// </summary>
-    public Task<SearchResult<MaterialFileDownloaderDTO>> GetMaterialDownloadersAsync(
+    Task<SearchResult<MaterialFileDownloaderDTO>> GetMaterialDownloadersAsync(
         Ulid materialId,
         MaterialFileDownloadsFilter filter,
         CancellationToken cancellationToken = default

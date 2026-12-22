@@ -9,5 +9,5 @@ public interface IPollAnswerRepository : IRepository<PollAnswerModel>
     /// Loads a tracked answer together with the question it answers and the files it
     /// carries — everything an update has to check the new answer against.
     /// </summary>
-    public Task<PollAnswerModel?> GetForUpdateAsync(Ulid answerId);
+    Task<PollAnswerModel?> GetForUpdateAsync(Ulid answerId);
 }

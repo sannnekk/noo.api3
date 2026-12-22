@@ -9,7 +9,7 @@ public interface IExternalAuthProviderRegistry
     /// Gets a provider
     /// </summary>
     /// <exception>UnknownExternalAuthProviderException</exception>
-    public IExternalAuthProvider Get(ExternalAuthProviderType type);
+    IExternalAuthProvider Get(ExternalAuthProviderType type);
 
-    public IEnumerable<IExternalAuthProvider> Enabled { get; }
+    IEnumerable<IExternalAuthProvider> Enabled { get; }
 }

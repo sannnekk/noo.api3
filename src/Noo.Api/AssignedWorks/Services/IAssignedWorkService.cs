@@ -13,13 +13,13 @@ namespace Noo.Api.AssignedWorks.Services;
 /// </summary>
 public interface IAssignedWorkService
 {
-    public Task<Ulid> CreateAsync(Ulid workAssignmentId);
-    public Task<AssignedWorkModel?> GetAsync(Ulid assignedWorkId);
-    public Task<List<AssignedWorkModel>> GetByWorkAssignmentAsync(Ulid workAssignmentId);
-    public Task<SearchResult<AssignedWorkModel>> GetAssignedWorksAsync(AssignedWorkFilter filter);
-    public Task<AssignedWorksMetadataDTO> GetMetadataAsync(Ulid userId);
-    public Task<Ulid> RemakeAsync(Ulid assignedWorkId, RemakeAssignedWorkOptionsDTO options);
-    public Task ArchiveAsync(Ulid assignedWorkId);
-    public Task UnarchiveAsync(Ulid assignedWorkId);
-    public Task DeleteAsync(Ulid assignedWorkId);
+    Task<Ulid> CreateAsync(Ulid workAssignmentId);
+    Task<AssignedWorkModel?> GetAsync(Ulid assignedWorkId);
+    Task<List<AssignedWorkModel>> GetByWorkAssignmentAsync(Ulid workAssignmentId);
+    Task<SearchResult<AssignedWorkModel>> GetAssignedWorksAsync(AssignedWorkFilter filter);
+    Task<AssignedWorksMetadataDTO> GetMetadataAsync(Ulid userId);
+    Task<Ulid> RemakeAsync(Ulid assignedWorkId, RemakeAssignedWorkOptionsDTO options);
+    Task ArchiveAsync(Ulid assignedWorkId);
+    Task UnarchiveAsync(Ulid assignedWorkId);
+    Task DeleteAsync(Ulid assignedWorkId);
 }

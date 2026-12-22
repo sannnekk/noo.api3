@@ -4,5 +4,5 @@ namespace Noo.Api.AssignedWorks.Services;
 
 public interface IAssignedWorkLinkGenerator
 {
-    public FrontendLink GenerateViewLink(Ulid assignedWorkId);
+    FrontendLink GenerateViewLink(Ulid assignedWorkId);
 }

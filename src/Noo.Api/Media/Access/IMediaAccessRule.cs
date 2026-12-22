@@ -12,9 +12,9 @@ namespace Noo.Api.Media.Access;
 /// </summary>
 public interface IMediaAccessRule
 {
-    public IReadOnlySet<MediaCategory> Categories { get; }
+    IReadOnlySet<MediaCategory> Categories { get; }
 
-    public Task<MediaAccessDecision> EvaluateAsync(
+    Task<MediaAccessDecision> EvaluateAsync(
         MediaAccessContext context,
         CancellationToken cancellationToken = default);
 }

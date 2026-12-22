@@ -6,5 +6,5 @@ public interface ICourseAccessService
     /// Whether a student may open a course, whether through an explicit membership or because the
     /// course is open to everyone.
     /// </summary>
-    public Task<bool> HasAccessAsync(Ulid courseId, Ulid studentId);
+    Task<bool> HasAccessAsync(Ulid courseId, Ulid studentId);
 }

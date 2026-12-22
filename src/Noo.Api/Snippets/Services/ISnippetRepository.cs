@@ -5,5 +5,5 @@ namespace Noo.Api.Snippets.Services;
 
 public interface ISnippetRepository : IRepository<SnippetModel>
 {
-    public Task<SnippetModel?> GetAsync(Ulid snippetId, Ulid userId);
+    Task<SnippetModel?> GetAsync(Ulid snippetId, Ulid userId);
 }

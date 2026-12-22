@@ -4,5 +4,5 @@ namespace Noo.Api.Core.ThirdPartyServices;
 
 public interface IHealthCheckable
 {
-    public Task<HealthCheckResult> HealthCheckAsync();
+    Task<HealthCheckResult> HealthCheckAsync();
 }

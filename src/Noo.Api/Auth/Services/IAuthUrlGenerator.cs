@@ -4,11 +4,11 @@ namespace Noo.Api.Auth.Services;
 
 public interface IAuthUrlGenerator
 {
-    public string GenerateEmailVerificationUrl(string token);
+    string GenerateEmailVerificationUrl(string token);
 
-    public string GeneratePasswordResetUrl(string token);
+    string GeneratePasswordResetUrl(string token);
 
-    public string GenerateEmailChangeUrl(string token);
+    string GenerateEmailChangeUrl(string token);
 
-    public string GenerateExternalAuthCallbackUrl(ExternalAuthProviderType provider);
+    string GenerateExternalAuthCallbackUrl(ExternalAuthProviderType provider);
 }

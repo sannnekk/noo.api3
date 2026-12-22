@@ -7,6 +7,6 @@ namespace Noo.Api.AssignedWorks.Services;
 /// </summary>
 public interface IAssignedWorkMentorService
 {
-    public Task AddHelperMentorAsync(Ulid assignedWorkId, AddHelperMentorOptionsDTO options);
-    public Task ReplaceMainMentorAsync(Ulid assignedWorkId, ReplaceMainMentorOptionsDTO options);
+    Task AddHelperMentorAsync(Ulid assignedWorkId, AddHelperMentorOptionsDTO options);
+    Task ReplaceMainMentorAsync(Ulid assignedWorkId, ReplaceMainMentorOptionsDTO options);
 }

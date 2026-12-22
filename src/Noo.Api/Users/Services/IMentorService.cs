@@ -6,17 +6,17 @@ namespace Noo.Api.Users.Services;
 
 public interface IMentorService
 {
-    public Task<SearchResult<MentorAssignmentModel>> GetMentorAssignmentsAsync(
+    Task<SearchResult<MentorAssignmentModel>> GetMentorAssignmentsAsync(
         Ulid studentId,
         MentorAssignmentFilter filter
     );
 
-    public Task<SearchResult<MentorAssignmentModel>> GetStudentAssignmentsAsync(
+    Task<SearchResult<MentorAssignmentModel>> GetStudentAssignmentsAsync(
         Ulid mntorId,
         MentorAssignmentFilter filter
     );
 
-    public Task<Ulid> AssignMentorAsync(Ulid studentId, Ulid mentorId, Ulid subjectId);
+    Task<Ulid> AssignMentorAsync(Ulid studentId, Ulid mentorId, Ulid subjectId);
 
-    public Task UnassignMentorAsync(Ulid assignmentId);
+    Task UnassignMentorAsync(Ulid assignmentId);
 }

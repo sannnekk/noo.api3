@@ -26,7 +26,7 @@ indent_style = space
 trim_trailing_whitespace = true
 
 # .NET Coding Conventions
-dotnet_style_require_accessibility_modifiers = always:error
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:error
 dotnet_style_object_initializer = true:warning
 dotnet_style_collection_initializer = true:warning
 dotnet_style_prefer_auto_properties = true:warning

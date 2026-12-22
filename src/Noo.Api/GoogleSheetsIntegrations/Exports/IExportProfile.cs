@@ -10,12 +10,12 @@ namespace Noo.Api.GoogleSheetsIntegrations.Exports;
 /// </summary>
 public interface IExportProfile
 {
-    public GoogleSheetsIntegrationType Type { get; }
+    GoogleSheetsIntegrationType Type { get; }
 
     /// <summary>
     /// Coarse role gate. Data-dependent checks belong in <see cref="AuthorizeAsync"/>.
     /// </summary>
-    public UserRoles[] AllowedRoles { get; }
+    UserRoles[] AllowedRoles { get; }
 
     /// <summary>
     /// Checks that the parameters make sense for this export before anything is persisted or run.
@@ -23,20 +23,20 @@ public interface IExportProfile
     /// <exception cref="Noo.Api.Core.Exceptions.Http.BadRequestException">
     /// The parameters are missing, contradictory, or otherwise unusable.
     /// </exception>
-    public void Validate(ExportParameters parameters);
+    void Validate(ExportParameters parameters);
 
     /// <summary>
     /// Whether this specific user may export this specific data. Re-evaluated on every scheduled
     /// rerun, not just at creation, so that losing access also stops the exports.
     /// </summary>
-    public Task<bool> AuthorizeAsync(
+    Task<bool> AuthorizeAsync(
         Ulid userId,
         UserRoles role,
         ExportParameters parameters,
         CancellationToken ct = default
     );
 
-    public Task<SheetData> BuildAsync(
+    Task<SheetData> BuildAsync(
         ExportParameters parameters,
         CancellationToken ct = default
     );

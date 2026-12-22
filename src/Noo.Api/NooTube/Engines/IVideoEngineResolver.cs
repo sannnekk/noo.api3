@@ -4,5 +4,5 @@ namespace Noo.Api.NooTube.Engines;
 
 public interface IVideoEngineResolver
 {
-    public IVideoEngine Resolve(NooTubeServiceType serviceType);
+    IVideoEngine Resolve(NooTubeServiceType serviceType);
 }

@@ -5,5 +5,5 @@ namespace Noo.Api.Users.Services;
 
 public interface IUserAvatarRepository : IRepository<UserAvatarModel>
 {
-    public Task<UserAvatarModel?> GetUserAvatarByUserIdAsync(Ulid userId);
+    Task<UserAvatarModel?> GetUserAvatarByUserIdAsync(Ulid userId);
 }
