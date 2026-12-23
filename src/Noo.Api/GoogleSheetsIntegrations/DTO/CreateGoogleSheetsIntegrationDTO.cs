@@ -10,18 +10,18 @@ public record CreateGoogleSheetsIntegrationDTO
     [Required]
     [MinLength(1)]
     [MaxLength(255)]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; init; } = string.Empty;
 
     [JsonPropertyName("type")]
     [Required]
-    public GoogleSheetsIntegrationType Type { get; set; }
+    public GoogleSheetsIntegrationType Type { get; init; }
 
     [JsonPropertyName("parameters")]
-    public ExportParametersDTO Parameters { get; set; } = new();
+    public ExportParametersDTO Parameters { get; init; } = new();
 
     [JsonPropertyName("schedule")]
     [Required]
-    public GoogleSheetsIntegrationSchedule Schedule { get; set; } =
+    public GoogleSheetsIntegrationSchedule Schedule { get; init; } =
         GoogleSheetsIntegrationSchedule.Manual;
 
     /// <summary>
@@ -31,7 +31,7 @@ public record CreateGoogleSheetsIntegrationDTO
     [JsonPropertyName("googleAuthCode")]
     [Required]
     [MinLength(1)]
-    public string GoogleAuthCode { get; set; } = string.Empty;
+    public string GoogleAuthCode { get; init; } = string.Empty;
 
     /// <summary>
     /// The <c>state</c> handed out with the consent URL and echoed back by Google. Proves the
@@ -40,5 +40,5 @@ public record CreateGoogleSheetsIntegrationDTO
     [JsonPropertyName("googleAuthState")]
     [Required]
     [MinLength(1)]
-    public string GoogleAuthState { get; set; } = string.Empty;
+    public string GoogleAuthState { get; init; } = string.Empty;
 }

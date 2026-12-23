@@ -9,5 +9,5 @@ public record CreateNooTubeVideoCommentDTO
     [Required]
     [MinLength(1)]
     [MaxLength(512)]
-    public string Content { get; set; } = string.Empty;
+    public string Content { get; init; } = string.Empty;
 }

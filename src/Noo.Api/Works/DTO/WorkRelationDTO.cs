@@ -9,20 +9,20 @@ public record WorkRelationDTO
 {
     [Required]
     [JsonPropertyName("courseId")]
-    public Ulid CourseId { get; set; }
+    public Ulid CourseId { get; init; }
 
     [Required]
     [JsonPropertyName("materialId")]
-    public Ulid MaterialId { get; set; }
+    public Ulid MaterialId { get; init; }
 
     [JsonPropertyName("subject")]
-    public SubjectDTO? Subject { get; set; }
+    public SubjectDTO? Subject { get; init; }
 
     [Required]
     [JsonPropertyName("path")]
-    public IEnumerable<string> Path { get; set; } = null!;
+    public IEnumerable<string> Path { get; init; } = null!;
 
     [Required]
     [JsonPropertyName("assignment")]
-    public CourseWorkAssignmentDTO Assignment { get; set; } = null!;
+    public CourseWorkAssignmentDTO Assignment { get; init; } = null!;
 }

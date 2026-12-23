@@ -26,39 +26,39 @@ public record WorkTaskDTO
 
     [Required]
     [JsonPropertyName("type")]
-    public WorkTaskType Type { get; set; }
+    public WorkTaskType Type { get; init; }
 
     [Required]
     [JsonPropertyName("order")]
-    public int Order { get; set; }
+    public int Order { get; init; }
 
     [Required]
     [JsonPropertyName("maxScore")]
-    public int MaxScore { get; set; }
+    public int MaxScore { get; init; }
 
     [JsonPropertyName("averageScore")]
-    public double? AverageScore { get; set; }
+    public double? AverageScore { get; init; }
 
     [Required]
     [JsonPropertyName("content")]
-    public IRichTextType Content { get; set; } = default!;
+    public IRichTextType Content { get; init; } = default!;
 
     [JsonPropertyName("rightAnswers")]
-    public IEnumerable<string>? RightAnswers { get; set; }
+    public IEnumerable<string>? RightAnswers { get; init; }
 
     [JsonPropertyName("solveHint")]
-    public IRichTextType? SolveHint { get; set; }
+    public IRichTextType? SolveHint { get; init; }
 
     [JsonPropertyName("explanation")]
-    public IRichTextType? Explanation { get; set; }
+    public IRichTextType? Explanation { get; init; }
 
     [Required]
     [JsonPropertyName("checkStrategy")]
-    public WorkTaskCheckStrategy CheckStrategy { get; set; } = WorkTaskCheckStrategy.Manual;
+    public WorkTaskCheckStrategy CheckStrategy { get; init; } = WorkTaskCheckStrategy.Manual;
 
     [JsonPropertyName("showAnswerBeforeCheck")]
-    public bool ShowAnswerBeforeCheck { get; set; }
+    public bool ShowAnswerBeforeCheck { get; init; }
 
     [JsonPropertyName("checkOneByOne")]
-    public bool CheckOneByOne { get; set; }
+    public bool CheckOneByOne { get; init; }
 }

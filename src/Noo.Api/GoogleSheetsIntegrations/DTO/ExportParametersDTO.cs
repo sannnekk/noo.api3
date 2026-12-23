@@ -10,26 +10,26 @@ namespace Noo.Api.GoogleSheetsIntegrations.DTO;
 public record ExportParametersDTO
 {
     [JsonPropertyName("role")]
-    public UserRoles? Role { get; set; }
+    public UserRoles? Role { get; init; }
 
     [JsonPropertyName("courseId")]
-    public Ulid? CourseId { get; set; }
+    public Ulid? CourseId { get; init; }
 
     [JsonPropertyName("subjectId")]
-    public Ulid? SubjectId { get; set; }
+    public Ulid? SubjectId { get; init; }
 
     [JsonPropertyName("createdFrom")]
-    public DateTime? CreatedFrom { get; set; }
+    public DateTime? CreatedFrom { get; init; }
 
     [JsonPropertyName("createdTo")]
-    public DateTime? CreatedTo { get; set; }
+    public DateTime? CreatedTo { get; init; }
 
     [JsonPropertyName("pollId")]
-    public Ulid? PollId { get; set; }
+    public Ulid? PollId { get; init; }
 
     [JsonPropertyName("studentId")]
-    public Ulid? StudentId { get; set; }
+    public Ulid? StudentId { get; init; }
 
     [JsonPropertyName("mentorId")]
-    public Ulid? MentorId { get; set; }
+    public Ulid? MentorId { get; init; }
 }

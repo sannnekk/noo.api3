@@ -11,20 +11,20 @@ public record SubjectDTO
 
     [Required]
     [JsonPropertyName("id")]
-    public Ulid Id { get; set; }
+    public Ulid Id { get; init; }
 
     [Required]
     [JsonPropertyName("name")]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("color")]
-    public string Color { get; set; } = string.Empty;
+    public string Color { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("createdAt")]
-    public DateTime CreatedAt { get; set; }
+    public DateTime CreatedAt { get; init; }
 
     [JsonPropertyName("updatedAt")]
-    public DateTime? UpdatedAt { get; set; }
+    public DateTime? UpdatedAt { get; init; }
 }

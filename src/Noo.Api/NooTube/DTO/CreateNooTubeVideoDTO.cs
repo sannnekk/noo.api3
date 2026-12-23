@@ -10,35 +10,35 @@ public record CreateNooTubeVideoDTO
     [Required]
     [MinLength(1)]
     [MaxLength(255)]
-    public string Title { get; set; } = string.Empty;
+    public string Title { get; init; } = string.Empty;
 
     [JsonPropertyName("serviceType")]
-    public NooTubeServiceType ServiceType { get; set; } = NooTubeServiceType.Kinescope;
+    public NooTubeServiceType ServiceType { get; init; } = NooTubeServiceType.Kinescope;
 
     [JsonPropertyName("description")]
     [MaxLength(512)]
-    public string? Description { get; set; }
+    public string? Description { get; init; }
 
     [JsonPropertyName("thumbnailId")]
-    public Ulid? ThumbnailId { get; set; }
+    public Ulid? ThumbnailId { get; init; }
 
     [JsonPropertyName("fileSize")]
     [Required]
     [Range(1, long.MaxValue)]
-    public long FileSize { get; set; }
+    public long FileSize { get; init; }
 
     [JsonPropertyName("fileName")]
     [MaxLength(255)]
-    public string? FileName { get; set; }
+    public string? FileName { get; init; }
 
     [Required]
     [JsonPropertyName("isActive")]
-    public bool IsActive { get; set; } = false;
+    public bool IsActive { get; init; } = false;
 
     [Required]
     [JsonPropertyName("isListed")]
-    public bool IsListed { get; set; } = false;
+    public bool IsListed { get; init; } = false;
 
     [JsonPropertyName("publishedAt")]
-    public DateTime? PublishedAt { get; set; }
+    public DateTime? PublishedAt { get; init; }
 }

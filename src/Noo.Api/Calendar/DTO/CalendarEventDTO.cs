@@ -19,7 +19,7 @@ public record CalendarEventDTO
 
     [Required]
     [JsonPropertyName("type")]
-    public CalendarEventType Type { get; set; }
+    public CalendarEventType Type { get; init; }
 
     [Required]
     [JsonPropertyName("title")]

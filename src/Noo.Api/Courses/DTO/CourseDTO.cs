@@ -26,10 +26,10 @@ public record CourseDTO : IHasPresignedMedia
     public string Name { get; init; } = string.Empty;
 
     [JsonPropertyName("startDate")]
-    public DateTime? StartDate { get; set; }
+    public DateTime? StartDate { get; init; }
 
     [JsonPropertyName("endDate")]
-    public DateTime? EndDate { get; set; }
+    public DateTime? EndDate { get; init; }
 
     [JsonPropertyName("description")]
     public string? Description { get; init; }
@@ -39,7 +39,7 @@ public record CourseDTO : IHasPresignedMedia
 
     [JsonPropertyName("thumbnail")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public MediaDTO? Thumbnail { get; set; }
+    public MediaDTO? Thumbnail { get; init; }
 
     [JsonPropertyName("memberCount")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

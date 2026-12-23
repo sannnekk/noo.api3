@@ -14,12 +14,12 @@
 - [ ] Notifications
 - [x] Platform
 - [ ] Polls
-- [ ] SavedTasks
+- [x] SavedTasks
 - [ ] Sessions
 - [x] Snippets
 - [ ] Statistics
 - [x] Subjects
-- [ ] Support
+- [x] Support
 - [x] UserHistory
 - [x] UserSettings
 - [ ] Users

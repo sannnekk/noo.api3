@@ -10,10 +10,10 @@ public record UpdateCourseDTO
     public string? Name { get; init; } = string.Empty;
 
     [JsonPropertyName("startDate")]
-    public DateTime? StartDate { get; set; }
+    public DateTime? StartDate { get; init; }
 
     [JsonPropertyName("endDate")]
-    public DateTime? EndDate { get; set; }
+    public DateTime? EndDate { get; init; }
 
     [JsonPropertyName("description")]
     [MaxLength(500)]

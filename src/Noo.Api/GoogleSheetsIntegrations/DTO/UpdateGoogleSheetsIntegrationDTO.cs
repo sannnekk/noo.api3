@@ -15,10 +15,10 @@ public record UpdateGoogleSheetsIntegrationDTO
     [JsonPropertyName("name")]
     [MinLength(1)]
     [MaxLength(255)]
-    public string? Name { get; set; }
+    public string? Name { get; init; }
 
     [JsonPropertyName("schedule")]
-    public GoogleSheetsIntegrationSchedule? Schedule { get; set; }
+    public GoogleSheetsIntegrationSchedule? Schedule { get; init; }
 
     /// <summary>
     /// Only <see cref="GoogleSheetsIntegrationStatus.Active"/> and
@@ -26,5 +26,5 @@ public record UpdateGoogleSheetsIntegrationDTO
     /// <see cref="GoogleSheetsIntegrationStatus.Error"/> is set by the dispatcher alone.
     /// </summary>
     [JsonPropertyName("status")]
-    public GoogleSheetsIntegrationStatus? Status { get; set; }
+    public GoogleSheetsIntegrationStatus? Status { get; init; }
 }

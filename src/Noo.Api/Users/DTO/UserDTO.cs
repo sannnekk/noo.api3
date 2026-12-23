@@ -18,35 +18,35 @@ public record UserDTO : IHasPresignedMedia
 
     [Required]
     [JsonPropertyName("id")]
-    public Ulid Id { get; set; }
+    public Ulid Id { get; init; }
 
     [Required]
     [JsonPropertyName("username")]
-    public string Username { get; set; } = string.Empty;
+    public string Username { get; init; } = string.Empty;
 
     [JsonPropertyName("email")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Email { get; set; }
+    public string? Email { get; init; }
 
     [JsonPropertyName("phone")]
-    public string? Phone { get; set; }
+    public string? Phone { get; init; }
 
     [Required]
     [JsonPropertyName("name")]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; init; } = string.Empty;
 
     [JsonPropertyName("telegramId")]
-    public string? TelegramId { get; set; }
+    public string? TelegramId { get; init; }
 
     [JsonPropertyName("telegramUsername")]
-    public string? TelegramUsername { get; set; }
+    public string? TelegramUsername { get; init; }
 
     [Required]
     [JsonPropertyName("role")]
-    public UserRoles Role { get; set; } = UserRoles.Student;
+    public UserRoles Role { get; init; } = UserRoles.Student;
 
     [JsonPropertyName("avatar")]
-    public UserAvatarDTO? Avatar { get; set; }
+    public UserAvatarDTO? Avatar { get; init; }
 
     /// <summary>
     /// Mentors of the user, filled where the query loads them (the user
@@ -54,21 +54,21 @@ public record UserDTO : IHasPresignedMedia
     /// </summary>
     [Required]
     [JsonPropertyName("mentors")]
-    public IEnumerable<UserMentorDTO> Mentors { get; set; } = [];
+    public IEnumerable<UserMentorDTO> Mentors { get; init; } = [];
 
     [JsonIgnore]
-    public string PasswordHash { get; set; } = string.Empty;
+    public string PasswordHash { get; init; } = string.Empty;
 
     [JsonPropertyName("isBlocked")]
-    public bool IsBlocked { get; set; }
+    public bool IsBlocked { get; init; }
 
     [JsonPropertyName("isVerified")]
-    public bool IsVerified { get; set; }
+    public bool IsVerified { get; init; }
 
     [Required]
     [JsonPropertyName("createdAt")]
-    public DateTime CreatedAt { get; set; }
+    public DateTime CreatedAt { get; init; }
 
     [JsonPropertyName("updatedAt")]
-    public DateTime? UpdatedAt { get; set; }
+    public DateTime? UpdatedAt { get; init; }
 }

@@ -48,7 +48,7 @@ public class SnippetMapperProfileTests
         Assert.Equal(model.Name, dto.Name);
         Assert.Equal(model.Content, dto.Content);
 
-        dto.Name = "New";
+        dto = dto with { Name = "New" };
         var updated = _mapper.Map(dto, model);
         Assert.Equal("New", updated.Name);
         Assert.Equal(model.Content, updated.Content);

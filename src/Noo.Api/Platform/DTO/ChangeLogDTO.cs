@@ -7,11 +7,11 @@ namespace Noo.Api.Platform.DTO;
 public record ChangeLogDTO
 {
     [JsonPropertyName("version")]
-    public string Version { get; set; } = string.Empty;
+    public string Version { get; init; } = string.Empty;
 
     [JsonPropertyName("date")]
-    public DateTime Date { get; set; } = Clock.Now;
+    public DateTime Date { get; init; } = Clock.Now;
 
     [JsonPropertyName("changes")]
-    public IEnumerable<PlatformChange> Changes { get; set; } = [];
+    public IEnumerable<PlatformChange> Changes { get; init; } = [];
 }

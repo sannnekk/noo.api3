@@ -12,5 +12,5 @@ public record UpsertAssignedWorkCommentDTO
 {
     [JsonPropertyName("content")]
     [RichText(AllowEmpty = true, AllowNull = true)]
-    public IRichTextType? Content { get; set; }
+    public IRichTextType? Content { get; init; }
 }

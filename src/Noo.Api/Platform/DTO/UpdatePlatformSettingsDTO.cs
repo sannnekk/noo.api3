@@ -8,33 +8,33 @@ public record UpdatePlatformSettingsDTO
     [JsonPropertyName("shopLink")]
     [Url]
     [MaxLength(255)]
-    public string? ShopLink { get; set; }
+    public string? ShopLink { get; init; }
 
     [JsonPropertyName("privacyPolicyLink")]
     [Url]
     [MaxLength(255)]
-    public string? PrivacyPolicyLink { get; set; }
+    public string? PrivacyPolicyLink { get; init; }
 
     [JsonPropertyName("termsLink")]
     [Url]
     [MaxLength(255)]
-    public string? TermsLink { get; set; }
+    public string? TermsLink { get; init; }
 
     [JsonPropertyName("supportChatLink")]
     [Url]
     [MaxLength(255)]
-    public string? SupportChatLink { get; set; }
+    public string? SupportChatLink { get; init; }
 
     [JsonPropertyName("supportChatName")]
     [MaxLength(255)]
-    public string? SupportChatName { get; set; }
+    public string? SupportChatName { get; init; }
 
     [JsonPropertyName("supportEmail")]
     [EmailAddress]
     [MaxLength(255)]
-    public string? SupportEmail { get; set; }
+    public string? SupportEmail { get; init; }
 
     [JsonPropertyName("supportResponseTime")]
     [MaxLength(255)]
-    public string? SupportResponseTime { get; set; }
+    public string? SupportResponseTime { get; init; }
 }

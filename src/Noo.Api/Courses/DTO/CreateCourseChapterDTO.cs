@@ -17,7 +17,7 @@ public record CreateCourseChapterDTO
 
     [JsonPropertyName("color")]
     [MaxLength(63)]
-    public string? Color { get; set; }
+    public string? Color { get; init; }
 
     [JsonPropertyName("isActive")]
     [Required]

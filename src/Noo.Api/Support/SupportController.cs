@@ -89,7 +89,7 @@ public class SupportController : ApiController
     }
 
     /// <summary>
-    /// Updates a support article by its ID using a JSON Patch document.
+    /// Updates a support article
     /// </summary>
     [HttpPatch("article/{articleId}")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -113,7 +113,7 @@ public class SupportController : ApiController
     }
 
     /// <summary>
-    /// Deletes a support article by its ID.
+    /// Deletes a support article
     /// </summary>
     [HttpDelete("article/{articleId}")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -132,7 +132,7 @@ public class SupportController : ApiController
     }
 
     /// <summary>
-    /// Retrieves the frequently asked questions shown on the help home page.
+    /// Retrieves the frequently asked questions
     /// </summary>
     [HttpGet("faq")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -150,7 +150,7 @@ public class SupportController : ApiController
     }
 
     /// <summary>
-    /// Creates a new frequently asked question.
+    /// Creates a new frequently asked question
     /// </summary>
     [HttpPost("faq")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -170,7 +170,7 @@ public class SupportController : ApiController
     }
 
     /// <summary>
-    /// Updates a frequently asked question by its ID using a JSON Patch document.
+    /// Updates a frequently asked question
     /// </summary>
     [HttpPatch("faq/{itemId}")]
     [MapToApiVersion(NooApiVersions.Current)]
@@ -194,7 +194,7 @@ public class SupportController : ApiController
     }
 
     /// <summary>
-    /// Deletes a frequently asked question by its ID.
+    /// Deletes a frequently asked question
     /// </summary>
     [HttpDelete("faq/{itemId}")]
     [MapToApiVersion(NooApiVersions.Current)]

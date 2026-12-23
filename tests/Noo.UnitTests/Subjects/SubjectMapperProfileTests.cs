@@ -48,7 +48,7 @@ public class SubjectMapperProfileTests
         Assert.Equal(model.Name, dto.Name);
         Assert.Equal(model.Color, dto.Color);
 
-        dto.Name = "Physics 2";
+        dto = dto with { Name = "Physics 2" };
         var updated = _mapper.Map(dto, model);
         Assert.Equal("Physics 2", updated.Name);
         Assert.Equal(model.Color, updated.Color);

@@ -17,7 +17,7 @@ public record CreateCourseMaterialDTO
 
     [JsonPropertyName("titleColor")]
     [MaxLength(63)]
-    public string? TitleColor { get; set; }
+    public string? TitleColor { get; init; }
 
     [JsonPropertyName("isActive")]
     [Required]

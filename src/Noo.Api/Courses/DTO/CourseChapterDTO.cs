@@ -22,7 +22,7 @@ public record CourseChapterDTO
     public string Title { get; init; } = string.Empty;
 
     [JsonPropertyName("color")]
-    public string? Color { get; set; }
+    public string? Color { get; init; }
 
     [Required]
     [JsonPropertyName("isActive")]

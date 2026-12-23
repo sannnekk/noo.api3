@@ -7,23 +7,23 @@ namespace Noo.Api.Works.DTO;
 public record UpdateWorkDTO
 {
     [JsonPropertyName("id")]
-    public Ulid? Id { get; set; }
+    public Ulid? Id { get; init; }
 
     [MinLength(1)]
     [MaxLength(200)]
     [JsonPropertyName("title")]
-    public string? Title { get; set; }
+    public string? Title { get; init; }
 
     [Required]
     [JsonPropertyName("type")]
-    public WorkType? Type { get; set; }
+    public WorkType? Type { get; init; }
 
     [MaxLength(255)]
     [JsonPropertyName("description")]
-    public string? Description { get; set; }
+    public string? Description { get; init; }
 
     [JsonPropertyName("subjectId")]
-    public Ulid? SubjectId { get; set; }
+    public Ulid? SubjectId { get; init; }
 
     // The cap has to be repeated here: POST validates the collection it receives, but a PATCH
     // that adds tasks one operation at a time never presents a whole collection to validate.
@@ -32,5 +32,5 @@ public record UpdateWorkDTO
     [Required]
     [MaxLength(300)]
     [JsonPropertyName("tasks")]
-    public IDictionary<string, UpdateWorkTaskDTO>? Tasks { get; set; }
+    public IDictionary<string, UpdateWorkTaskDTO>? Tasks { get; init; }
 }

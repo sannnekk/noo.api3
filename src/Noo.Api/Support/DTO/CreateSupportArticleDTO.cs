@@ -11,20 +11,20 @@ public record CreateSupportArticleDTO
     [JsonPropertyName("title")]
     [Required]
     [MaxLength(255)]
-    public string Title { get; set; } = string.Empty;
+    public string Title { get; init; } = string.Empty;
 
     [JsonPropertyName("order")]
     [Required]
     [Range(0, 255)]
-    public int Order { get; set; }
+    public int Order { get; init; }
 
     [JsonPropertyName("content")]
     [RichText(AllowEmpty = false, AllowNull = false)]
-    public IRichTextType Content { get; set; } = default!;
+    public IRichTextType Content { get; init; } = default!;
 
     [JsonPropertyName("isActive")]
-    public bool IsActive { get; set; } = true;
+    public bool IsActive { get; init; } = true;
 
     [JsonPropertyName("category")]
-    public SupportCategory Category { get; set; }
+    public SupportCategory Category { get; init; }
 }

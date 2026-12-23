@@ -16,15 +16,15 @@ public record UserMentorDTO
     /// </summary>
     [Required]
     [JsonPropertyName("id")]
-    public Ulid Id { get; set; }
+    public Ulid Id { get; init; }
 
     [Required]
     [JsonPropertyName("name")]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; init; } = string.Empty;
 
     [JsonPropertyName("subjectName")]
-    public string? SubjectName { get; set; }
+    public string? SubjectName { get; init; }
 
     [JsonPropertyName("subjectColor")]
-    public string? SubjectColor { get; set; }
+    public string? SubjectColor { get; init; }
 }

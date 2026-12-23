@@ -9,9 +9,9 @@ public record CreateSnippetDTO
 {
     [JsonPropertyName("name")]
     [MaxLength(63)]
-    public string? Name { get; set; }
+    public string? Name { get; init; }
 
     [JsonPropertyName("content")]
     [RichText(AllowEmpty = false, AllowNull = false)]
-    public IRichTextType? Content { get; set; }
+    public IRichTextType? Content { get; init; }
 }

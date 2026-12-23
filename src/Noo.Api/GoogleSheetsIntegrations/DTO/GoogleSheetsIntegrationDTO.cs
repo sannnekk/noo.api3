@@ -12,59 +12,59 @@ public record GoogleSheetsIntegrationDTO
 
     [Required]
     [JsonPropertyName("id")]
-    public Ulid Id { get; set; }
+    public Ulid Id { get; init; }
 
     [Required]
     [JsonPropertyName("name")]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("type")]
-    public GoogleSheetsIntegrationType Type { get; set; } = default!;
+    public GoogleSheetsIntegrationType Type { get; init; } = default!;
 
     [Required]
     [JsonPropertyName("parameters")]
-    public ExportParametersDTO Parameters { get; set; } = new();
+    public ExportParametersDTO Parameters { get; init; } = new();
 
     [Required]
     [JsonPropertyName("schedule")]
-    public GoogleSheetsIntegrationSchedule Schedule { get; set; }
+    public GoogleSheetsIntegrationSchedule Schedule { get; init; }
 
     [JsonPropertyName("nextRunAt")]
-    public DateTime? NextRunAt { get; set; }
+    public DateTime? NextRunAt { get; init; }
 
     [JsonPropertyName("lastRunAt")]
-    public DateTime? LastRunAt { get; set; }
+    public DateTime? LastRunAt { get; init; }
 
     [Required]
     [JsonPropertyName("status")]
-    public GoogleSheetsIntegrationStatus Status { get; set; } =
+    public GoogleSheetsIntegrationStatus Status { get; init; } =
         GoogleSheetsIntegrationStatus.Active;
 
     [Required]
     [JsonPropertyName("runState")]
-    public GoogleSheetsIntegrationRunState RunState { get; set; }
+    public GoogleSheetsIntegrationRunState RunState { get; init; }
 
     [JsonPropertyName("lastErrorText")]
-    public string? LastErrorText { get; set; }
+    public string? LastErrorText { get; init; }
 
     [JsonPropertyName("lastRowCount")]
-    public int? LastRowCount { get; set; }
+    public int? LastRowCount { get; init; }
 
     [JsonPropertyName("googleAccount")]
-    public string? GoogleAccount { get; set; }
+    public string? GoogleAccount { get; init; }
 
     [JsonPropertyName("spreadsheetUrl")]
-    public string? SpreadsheetUrl { get; set; }
+    public string? SpreadsheetUrl { get; init; }
 
     [Required]
     [JsonPropertyName("ownerId")]
-    public Ulid OwnerId { get; set; }
+    public Ulid OwnerId { get; init; }
 
     [Required]
     [JsonPropertyName("createdAt")]
-    public DateTime CreatedAt { get; set; }
+    public DateTime CreatedAt { get; init; }
 
     [JsonPropertyName("updatedAt")]
-    public DateTime? UpdatedAt { get; set; }
+    public DateTime? UpdatedAt { get; init; }
 }

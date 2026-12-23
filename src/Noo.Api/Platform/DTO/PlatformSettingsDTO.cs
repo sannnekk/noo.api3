@@ -11,29 +11,29 @@ public record PlatformSettingsDTO
 
     [Required]
     [JsonPropertyName("shopLink")]
-    public string ShopLink { get; set; } = string.Empty;
+    public string ShopLink { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("privacyPolicyLink")]
-    public string PrivacyPolicyLink { get; set; } = string.Empty;
+    public string PrivacyPolicyLink { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("termsLink")]
-    public string TermsLink { get; set; } = string.Empty;
+    public string TermsLink { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("supportChatLink")]
-    public string SupportChatLink { get; set; } = string.Empty;
+    public string SupportChatLink { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("supportChatName")]
-    public string SupportChatName { get; set; } = string.Empty;
+    public string SupportChatName { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("supportEmail")]
-    public string SupportEmail { get; set; } = string.Empty;
+    public string SupportEmail { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("supportResponseTime")]
-    public string SupportResponseTime { get; set; } = string.Empty;
+    public string SupportResponseTime { get; init; } = string.Empty;
 }

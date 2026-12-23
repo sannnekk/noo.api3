@@ -9,40 +9,40 @@ namespace Noo.Api.Works.DTO;
 public record UpdateWorkTaskDTO
 {
     [JsonPropertyName("id")]
-    public Ulid? Id { get; set; }
+    public Ulid? Id { get; init; }
 
     [JsonPropertyName("type")]
-    public WorkTaskType? Type { get; set; }
+    public WorkTaskType? Type { get; init; }
 
     [Range(0, int.MaxValue)]
     [JsonPropertyName("order")]
-    public int? Order { get; set; }
+    public int? Order { get; init; }
 
     [Range(1, 255)]
     [JsonPropertyName("maxScore")]
-    public int? MaxScore { get; set; }
+    public int? MaxScore { get; init; }
 
     [RichText(AllowEmpty = false, AllowNull = true)]
     [JsonPropertyName("content")]
-    public IRichTextType? Content { get; set; }
+    public IRichTextType? Content { get; init; }
 
     [JsonPropertyName("rightAnswers")]
-    public IEnumerable<string>? RightAnswers { get; set; }
+    public IEnumerable<string>? RightAnswers { get; init; }
 
     [RichText(AllowEmpty = true, AllowNull = true)]
     [JsonPropertyName("solveHint")]
-    public IRichTextType? SolveHint { get; set; }
+    public IRichTextType? SolveHint { get; init; }
 
     [RichText(AllowEmpty = true, AllowNull = true)]
     [JsonPropertyName("explanation")]
-    public IRichTextType? Explanation { get; set; }
+    public IRichTextType? Explanation { get; init; }
 
     [JsonPropertyName("checkStrategy")]
-    public WorkTaskCheckStrategy? CheckStrategy { get; set; }
+    public WorkTaskCheckStrategy? CheckStrategy { get; init; }
 
     [JsonPropertyName("showAnswerBeforeCheck")]
-    public bool? ShowAnswerBeforeCheck { get; set; }
+    public bool? ShowAnswerBeforeCheck { get; init; }
 
     [JsonPropertyName("checkOneByOne")]
-    public bool? CheckOneByOne { get; set; }
+    public bool? CheckOneByOne { get; init; }
 }

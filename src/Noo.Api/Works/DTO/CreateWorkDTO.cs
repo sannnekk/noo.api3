@@ -10,18 +10,18 @@ public record CreateWorkDTO
     [MinLength(1)]
     [MaxLength(200)]
     [JsonPropertyName("title")]
-    public string Title { get; set; } = string.Empty;
+    public string Title { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("type")]
-    public WorkType Type { get; set; }
+    public WorkType Type { get; init; }
 
     [MaxLength(255)]
-    public string? Description { get; set; }
+    public string? Description { get; init; }
 
     [Required]
     [JsonPropertyName("subjectId")]
-    public Ulid? SubjectId { get; set; }
+    public Ulid? SubjectId { get; init; }
 
     [Required]
     [MinLength(1)]
@@ -30,5 +30,5 @@ public record CreateWorkDTO
     // MVC's own graph walk, which recurses into collection items anyway.
     [MaxLength(300)]
     [JsonPropertyName("tasks")]
-    public ICollection<CreateWorkTaskDTO> Tasks { get; set; } = [];
+    public ICollection<CreateWorkTaskDTO> Tasks { get; init; } = [];
 }

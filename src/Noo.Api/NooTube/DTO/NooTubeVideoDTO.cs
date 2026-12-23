@@ -18,68 +18,68 @@ public record NooTubeVideoDTO : IHasPresignedMedia
 
     [Required]
     [JsonPropertyName("title")]
-    public string Title { get; set; } = string.Empty;
+    public string Title { get; init; } = string.Empty;
 
     [JsonPropertyName("description")]
-    public string? Description { get; set; }
+    public string? Description { get; init; }
 
     [JsonPropertyName("thumbnailId")]
-    public Ulid? ThumbnailId { get; set; }
+    public Ulid? ThumbnailId { get; init; }
 
     [JsonPropertyName("externalIdentifier")]
-    public string? ExternalIdentifier { get; set; }
+    public string? ExternalIdentifier { get; init; }
 
     [JsonPropertyName("externalUrl")]
-    public string? ExternalUrl { get; set; }
+    public string? ExternalUrl { get; init; }
 
     [JsonPropertyName("externalThumbnailUrl")]
-    public string? ExternalThumbnailUrl { get; set; }
+    public string? ExternalThumbnailUrl { get; init; }
 
     [Required]
     [JsonPropertyName("serviceType")]
-    public NooTubeServiceType ServiceType { get; set; }
+    public NooTubeServiceType ServiceType { get; init; }
 
     [Required]
     [JsonPropertyName("state")]
-    public VideoState State { get; set; } = VideoState.NotUploaded;
+    public VideoState State { get; init; } = VideoState.NotUploaded;
 
     [JsonPropertyName("duration")]
-    public int? Duration { get; set; }
+    public int? Duration { get; init; }
 
     [Required]
     [JsonPropertyName("isActive")]
-    public bool IsActive { get; set; }
+    public bool IsActive { get; init; }
 
     [Required]
     [JsonPropertyName("isListed")]
-    public bool IsListed { get; set; }
+    public bool IsListed { get; init; }
 
     [Required]
     [JsonPropertyName("isFavourite")]
-    public bool IsFavourite { get; set; }
+    public bool IsFavourite { get; init; }
 
     [Required]
     [JsonPropertyName("publishedAt")]
-    public DateTime? PublishedAt { get; set; }
+    public DateTime? PublishedAt { get; init; }
 
     [Required]
     [JsonPropertyName("uploadedById")]
-    public Ulid UploadedById { get; set; }
+    public Ulid UploadedById { get; init; }
 
     [JsonPropertyName("uploadedBy")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public UserDTO? UploadedBy { get; set; }
+    public UserDTO? UploadedBy { get; init; }
 
     [JsonPropertyName("thumbnail")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public MediaDTO? Thumbnail { get; set; }
+    public MediaDTO? Thumbnail { get; init; }
 
     [JsonPropertyName("createdAt")]
     [Required]
-    public DateTime CreatedAt { get; set; }
+    public DateTime CreatedAt { get; init; }
 
     [JsonPropertyName("updatedAt")]
-    public DateTime? UpdatedAt { get; set; }
+    public DateTime? UpdatedAt { get; init; }
 
     public IEnumerable<MediaDTO?> GetMediaForPresigning()
     {

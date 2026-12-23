@@ -78,7 +78,7 @@ public class WorkMapperProfileTests
         Assert.Equal(model.SubjectId, dto.SubjectId);
 
         // change fields via DTO and map back, ignoring non-updatable fields as configured
-        dto.Title = "Geometry Updated";
+        dto = dto with { Title = "Geometry Updated" };
         var updated = _mapper.Map(dto, model);
         Assert.Equal("Geometry Updated", updated.Title);
         Assert.Equal(model.Type, updated.Type);
@@ -179,8 +179,11 @@ public class WorkMapperProfileTests
         var existingTaskRef = model.Tasks.First();
 
         var dto = _mapper.Map<UpdateWorkDTO>(model);
-        dto.Tasks![taskId.ToString()].MaxScore = 99;
-        dto.Tasks![taskId.ToString()].Content = RichTextFactory.Create("v2");
+        dto.Tasks![taskId.ToString()] = dto.Tasks[taskId.ToString()] with
+        {
+            MaxScore = 99,
+            Content = RichTextFactory.Create("v2"),
+        };
 
         _mapper.Map(dto, model);
 

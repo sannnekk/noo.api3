@@ -14,33 +14,33 @@ public record SupportFaqItemDTO
 
     [Required]
     [JsonPropertyName("id")]
-    public Ulid Id { get; set; }
+    public Ulid Id { get; init; }
 
     [Required]
     [JsonPropertyName("order")]
     [Range(0, 255)]
-    public int Order { get; set; }
+    public int Order { get; init; }
 
     [Required]
     [JsonPropertyName("question")]
-    public string Question { get; set; } = string.Empty;
+    public string Question { get; init; } = string.Empty;
 
     [Required]
     [JsonPropertyName("answer")]
     [RichText(AllowEmpty = false, AllowNull = false)]
-    public IRichTextType Answer { get; set; } = default!;
+    public IRichTextType Answer { get; init; } = default!;
 
     [Required]
     [JsonPropertyName("isActive")]
-    public bool IsActive { get; set; } = true;
+    public bool IsActive { get; init; } = true;
 
     [JsonPropertyName("category")]
-    public SupportCategory? Category { get; set; }
+    public SupportCategory? Category { get; init; }
 
     [Required]
     [JsonPropertyName("createdAt")]
-    public DateTime CreatedAt { get; set; }
+    public DateTime CreatedAt { get; init; }
 
     [JsonPropertyName("updatedAt")]
-    public DateTime? UpdatedAt { get; set; }
+    public DateTime? UpdatedAt { get; init; }
 }

@@ -9,43 +9,43 @@ public record UpdateNooTubeVideoDTO
     [JsonPropertyName("title")]
     [MinLength(1)]
     [MaxLength(255)]
-    public string? Title { get; set; }
+    public string? Title { get; init; }
 
     [JsonPropertyName("description")]
     [MaxLength(512)]
-    public string? Description { get; set; }
+    public string? Description { get; init; }
 
     [JsonPropertyName("thumbnailId")]
-    public Ulid? ThumbnailId { get; set; }
+    public Ulid? ThumbnailId { get; init; }
 
     [JsonPropertyName("externalIdentifier")]
     [MaxLength(255)]
-    public string? ExternalIdentifier { get; set; }
+    public string? ExternalIdentifier { get; init; }
 
     [JsonPropertyName("externalUrl")]
     [MaxLength(512)]
-    public string? ExternalUrl { get; set; }
+    public string? ExternalUrl { get; init; }
 
     [JsonPropertyName("externalThumbnailUrl")]
     [MaxLength(512)]
-    public string? ExternalThumbnailUrl { get; set; }
+    public string? ExternalThumbnailUrl { get; init; }
 
     [JsonPropertyName("serviceType")]
-    public NooTubeServiceType? ServiceType { get; set; }
+    public NooTubeServiceType? ServiceType { get; init; }
 
     [JsonPropertyName("state")]
-    public VideoState? State { get; set; }
+    public VideoState? State { get; init; }
 
     [JsonPropertyName("duration")]
     [Range(0, 16_777_215)]
-    public int? Duration { get; set; }
+    public int? Duration { get; init; }
 
     [JsonPropertyName("isActive")]
-    public bool? IsActive { get; set; }
+    public bool? IsActive { get; init; }
 
     [JsonPropertyName("isListed")]
-    public bool? IsListed { get; set; }
+    public bool? IsListed { get; init; }
 
     [JsonPropertyName("publishedAt")]
-    public DateTime? PublishedAt { get; set; }
+    public DateTime? PublishedAt { get; init; }
 }

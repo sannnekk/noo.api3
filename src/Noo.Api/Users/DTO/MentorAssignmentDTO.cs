@@ -22,33 +22,33 @@ public record MentorAssignmentDTO : IHasPresignedMedia
 
     [Required]
     [JsonPropertyName("id")]
-    public Ulid Id { get; set; }
+    public Ulid Id { get; init; }
 
     [Required]
     [JsonPropertyName("studentId")]
-    public Ulid StudentId { get; set; }
+    public Ulid StudentId { get; init; }
 
     [JsonPropertyName("student")]
-    public UserDTO? Student { get; set; }
+    public UserDTO? Student { get; init; }
 
     [Required]
     [JsonPropertyName("mentorId")]
-    public Ulid MentorId { get; set; }
+    public Ulid MentorId { get; init; }
 
     [JsonPropertyName("mentor")]
-    public UserDTO? Mentor { get; set; }
+    public UserDTO? Mentor { get; init; }
 
     [Required]
     [JsonPropertyName("subjectId")]
-    public Ulid SubjectId { get; set; }
+    public Ulid SubjectId { get; init; }
 
     [JsonPropertyName("subject")]
-    public SubjectDTO? Subject { get; set; }
+    public SubjectDTO? Subject { get; init; }
 
     [Required]
     [JsonPropertyName("createdAt")]
-    public DateTime CreatedAt { get; set; }
+    public DateTime CreatedAt { get; init; }
 
     [JsonPropertyName("updatedAt")]
-    public DateTime? UpdatedAt { get; set; }
+    public DateTime? UpdatedAt { get; init; }
 }

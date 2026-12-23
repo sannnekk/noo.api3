@@ -7,7 +7,7 @@ public record GoogleOAuthUrlDTO
 {
     [Required]
     [JsonPropertyName("url")]
-    public string Url { get; set; } = string.Empty;
+    public string Url { get; init; } = string.Empty;
 
     /// <summary>
     /// Opaque value the frontend must hand back with the authorization code, so a code obtained
@@ -15,5 +15,5 @@ public record GoogleOAuthUrlDTO
     /// </summary>
     [Required]
     [JsonPropertyName("state")]
-    public string State { get; set; } = string.Empty;
+    public string State { get; init; } = string.Empty;
 }

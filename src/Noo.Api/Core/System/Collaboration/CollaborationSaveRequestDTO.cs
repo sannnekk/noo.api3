@@ -12,5 +12,5 @@ public record CollaborationSaveRequestDTO
     [Required]
     [Range(0, long.MaxValue)]
     [JsonPropertyName("expectedSeq")]
-    public long ExpectedSeq { get; set; }
+    public long ExpectedSeq { get; init; }
 }
